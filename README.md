@@ -17,6 +17,7 @@ and [Tau Ceti](https://github.com/TauCetiProject/TauCeti).
 The classification proof follows [Margulis and Tomanov (1994)](https://doi.org/10.1007/BF01231565)
 for real groups. The library results do not require semisimplicity.
 See [horocycle flows on the standard lattice](Math/Horocycle.lean) for an example.
+The [Tau Ceti contribution plan](docs/RatnerTargets.md) lists the proofs in dependency order.
 
 ## Getting started
 
