@@ -176,11 +176,14 @@ public import Math.LinearAlgebra.InvariantTests.Interpolation
 public import Math.LinearAlgebra.InvariantTests.Lift
 public import Math.LinearAlgebra.InvariantTests.Representation
 public import Math.LinearAlgebra.InvariantTests.Semialgebraic
+public import Math.LinearAlgebra.Jordan
+public import Math.LinearAlgebra.Jordan.Central
 public import Math.LinearAlgebra.Jordan.Characters
 public import Math.LinearAlgebra.Jordan.Decomposition
 public import Math.LinearAlgebra.Jordan.Elliptic
 public import Math.LinearAlgebra.Jordan.Interpolation
 public import Math.LinearAlgebra.Jordan.MatrixFamily
+public import Math.LinearAlgebra.Jordan.PolynomialImage
 public import Math.LinearAlgebra.Jordan.RealPath
 public import Math.LinearAlgebra.Jordan.Regular
 public import Math.LinearAlgebra.Jordan.Shift
@@ -191,6 +194,11 @@ public import Math.LinearAlgebra.RationalCurves.Hull
 public import Math.LinearAlgebra.RationalCurves.Interior
 public import Math.LinearAlgebra.RationalCurves.Irreducible
 public import Math.LinearAlgebra.RationalCurves.Semialgebraic
+public import Math.LinearAlgebra.SplitSelection
+public import Math.LinearAlgebra.SplitSelection.PolynomialTail
+public import Math.LinearAlgebra.SplitSelection.Restriction
+public import Math.LinearAlgebra.SplitSelection.Trace
+public import Math.LinearAlgebra.SplitSelection.Weights
 public import Math.LinearAlgebra.Unipotent.Adjoint
 public import Math.LinearAlgebra.Unipotent.AlgebraicSet
 public import Math.LinearAlgebra.Unipotent.Algebraicity
