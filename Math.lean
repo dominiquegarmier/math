@@ -146,6 +146,7 @@ public import Math.Dynamics.Ergodic.Linearization.Minors
 public import Math.Dynamics.Ergodic.Linearization.NormalizerIsolation
 public import Math.Dynamics.Ergodic.Linearization.NormalizerVolume
 public import Math.Dynamics.Ergodic.Linearization.Null
+public import Math.Dynamics.Ergodic.Linearization.OrbitClosure
 public import Math.Dynamics.Ergodic.Linearization.OrbitVolume
 public import Math.Dynamics.Ergodic.Linearization.PatchLimit
 public import Math.Dynamics.Ergodic.Linearization.PatchVolume
