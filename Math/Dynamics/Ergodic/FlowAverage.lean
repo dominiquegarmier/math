@@ -133,6 +133,18 @@ theorem dist_timeAverage_floor_le (hu : Continuous u) (hf : Continuous f)
   · rw [abs_mul]
     exact (mul_le_of_le_one_left (abs_nonneg _) hdiff).trans (abs_timeAverage_le hb u hn x)
 
+/-- It suffices to test convergence at the integer endpoints. -/
+theorem tendsto_timeAverage_of_natCast (hu : Continuous u) (hf : Continuous f)
+    (hb : ∀ x, ‖f x‖ ≤ M) {x : X} {b : ℝ}
+    (hx : Tendsto (fun n : ℕ ↦ timeAverage u f n x) atTop (𝓝 b)) :
+    Tendsto (fun T ↦ timeAverage u f T x) atTop (𝓝 b) := by
+  refine (hx.comp tendsto_nat_floor_atTop).congr_dist ?_
+  refine squeeze_zero' (.of_forall fun _ ↦ dist_nonneg) ?_
+    ((tendsto_const_nhds (x := 2 * M)).div_atTop tendsto_id)
+  filter_upwards [eventually_ge_atTop (1 : ℝ)] with T hT
+  rw [dist_comm]
+  exact dist_timeAverage_floor_le hu hf hb hT x
+
 variable [MeasurableSpace X] [BorelSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
 
 private theorem integral_timeIntegral_one (hu : Continuous u) (hf : Continuous f)
@@ -197,12 +209,7 @@ theorem ae_tendsto_timeAverage (hu : Continuous u) (hu0 : u 0 = 1)
     (hf : Continuous f) (hb : ∀ x, ‖f x‖ ≤ M) :
     ∀ᵐ x ∂μ, Tendsto (fun T ↦ timeAverage u f T x) atTop (𝓝 (∫ y, f y ∂μ)) := by
   filter_upwards [ae_tendsto_timeAverage_natCast (μ := μ) hu hu0 hmul hf hb] with x hx
-  refine (hx.comp tendsto_nat_floor_atTop).congr_dist ?_
-  refine squeeze_zero' (.of_forall fun _ ↦ dist_nonneg) ?_
-    ((tendsto_const_nhds (x := 2 * M)).div_atTop tendsto_id)
-  filter_upwards [eventually_ge_atTop (1 : ℝ)] with T hT
-  rw [dist_comm]
-  exact dist_timeAverage_floor_le hu hf hb hT x
+  exact tendsto_timeAverage_of_natCast hu hf hb hx
 
 /-- After removing a set of arbitrarily small measure, the real time averages
 converge uniformly in the starting point. -/

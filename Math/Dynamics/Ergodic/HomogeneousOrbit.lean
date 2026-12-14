@@ -81,21 +81,39 @@ theorem Equidistributes.hasHomogeneousOrbitClosure {u : ℝ → G} {x : X}
     exact hU t
   · rwa [orbit_oneParameterRange]
 
+/-- If the measure is homogeneous, any point of the support can serve as the
+base point. The orbit through that point equals the entire support. -/
+theorem _root_.MeasureTheory.Measure.HasClosedHomogeneousOrbit.exists_orbit_eq_support
+    [BorelSpace X] [ContinuousSMul G X] {U : Subgroup G} {μ : Measure X}
+    (h : μ.HasClosedHomogeneousOrbit U) {x : X} (hx : x ∈ μ.support) :
+    ∃ L : Subgroup G, U ≤ L ∧ IsClosed (L : Set G) ∧ ConnectedSpace L ∧
+      orbit L x = μ.support ∧ μ (orbit L x)ᶜ = 0 ∧
+      ∀ l : L, MeasurePreserving (fun y : X ↦ l • y) μ μ := by
+  obtain ⟨L, y, hUL, hc, hconn, hclosed, hμ, hp⟩ := h
+  have : SMulInvariantMeasure L X μ :=
+    ⟨fun l _ hs ↦ (hp l).measure_preimage hs.nullMeasurableSet⟩
+  have hs := Measure.support_subset_of_isClosed hclosed (μ := μ) hμ
+  have he : orbit L x = orbit L y := orbit_eq_iff.mpr (hs hx)
+  have heq : orbit L x = μ.support :=
+    Set.Subset.antisymm (Measure.orbit_subset_support hx) (he.symm ▸ hs)
+  exact ⟨L, hUL, hc, hconn, heq, he.symm ▸ hμ, hp⟩
+
+/-- A point with dense orbit in the support of a homogeneous probability
+has a homogeneous orbit closure. -/
+theorem hasHomogeneousOrbitClosure_of_support [BorelSpace X] [ContinuousSMul G X]
+    {U : Subgroup G} {μ : Measure X} [IsProbabilityMeasure μ] (h : μ.HasClosedHomogeneousOrbit U)
+    {x : X} (hx : closure (orbit U x) = μ.support) : HasHomogeneousOrbitClosure U x := by
+  have hxs : x ∈ μ.support := hx ▸ subset_closure (mem_orbit_self (M := U) x)
+  obtain ⟨L, hUL, hc, hconn, heq, hμ, hp⟩ := h.exists_orbit_eq_support hxs
+  exact ⟨L, hUL, hc, hconn, hx.trans heq.symm, μ, inferInstance, hμ, hp⟩
+
 /-- Under measure classification, almost every point of an ergodic probability
 has a homogeneous orbit closure. This does not yet treat exceptional trajectories. -/
 theorem ae_hasHomogeneousOrbitClosure [BorelSpace X] [SecondCountableTopology X]
     [ContinuousSMul G X] {U : Subgroup G} {μ : Measure X} [IsProbabilityMeasure μ]
     [ErgodicSMul U X μ] (h : μ.HasClosedHomogeneousOrbit U) :
     ∀ᵐ x ∂μ, HasHomogeneousOrbitClosure U x := by
-  obtain ⟨L, y, hUL, hc, hconn, hclosed, hμ, hp⟩ := h
-  have : SMulInvariantMeasure L X μ :=
-    ⟨fun l _ hs ↦ (hp l).measure_preimage hs.nullMeasurableSet⟩
-  filter_upwards [ErgodicSMul.ae_closure_orbit_eq_support U (μ := μ),
-    Measure.support_mem_ae (μ := μ)] with x hx hxs
-  have hs := Measure.support_subset_of_isClosed hclosed (μ := μ) hμ
-  have he : orbit L x = orbit L y := orbit_eq_iff.mpr (hs hxs)
-  have heq : orbit L x = μ.support :=
-    Set.Subset.antisymm (Measure.orbit_subset_support hxs) (he.symm ▸ hs)
-  exact ⟨L, hUL, hc, hconn, hx.trans heq.symm, μ, inferInstance, he.symm ▸ hμ, hp⟩
+  exact (ErgodicSMul.ae_closure_orbit_eq_support U (μ := μ)).mono fun _ hx ↦
+    hasHomogeneousOrbitClosure_of_support h hx
 
 end Ratner
