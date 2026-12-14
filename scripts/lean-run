@@ -1,0 +1,27 @@
+#!/bin/sh
+# Limit each Lake command and its child processes to protect the host.
+set -eu
+
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+if [ "${2:-}" = lint ]; then
+    export LEAN_NUM_THREADS=1
+fi
+
+# Share a lock between terminals and proof workers in the same checkout.
+if command -v flock >/dev/null 2>&1; then
+    mkdir -p .lake
+    exec 9>.lake/lean.lock
+    flock 9
+fi
+
+# A user scope needs no permanent service or change to the host configuration.
+if [ -f /sys/fs/cgroup/cgroup.controllers ] && command -v systemd-run >/dev/null 2>&1 &&
+    systemctl --user show --property=Version >/dev/null 2>&1; then
+    exec systemd-run --user --scope --quiet --property=MemoryHigh=5G \
+        --property=MemoryMax=7G --property=MemorySwapMax=512M --property=OOMPolicy=kill \
+        -- "$@"
+fi
+
+# A container or sandbox can block the user bus. Keep the lock and use one worker.
+export LEAN_NUM_THREADS=1
+exec "$@"

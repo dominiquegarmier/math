@@ -18,5 +18,5 @@ git = "https://github.com/TauCetiProject/TauCeti"
 rev = "main-2026-12-12"
 
 [[lean_lib]]
+# Use one root so lake lint loads the environment once. mk_all checks its imports.
 name = "Math"
-globs = ["Math.*"]

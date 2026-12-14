@@ -20,6 +20,12 @@ Put proofs in [Math/](Math/). Run `just fmt` to update [Math.lean](Math.lean)
 and apply Mathlib’s automatic style fixes. Run `just check` to build the proofs,
 run the linters, and check the axioms.
 
+For a small change, use `just module Math.Horocycle` or `just file Math/Horocycle.lean`.
+Use `just check` for the full library. It loads the library once per linter run.
+The recipes use a shared lock when `flock` is available. On Linux with a systemd
+user session, each command has a 7 GiB memory limit and a 512 MiB swap limit.
+If the user service is unavailable, the recipes use one worker without a hard limit.
+
 ## Unipotent flows
 
 The goal is to prove the [three Ratner theorems in Tau Ceti’s roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/abc5578b5a5fa422afb54201754d0e85d95a3e0d/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/Suggested.lean#L178-L237).
