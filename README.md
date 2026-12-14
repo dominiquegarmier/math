@@ -41,3 +41,4 @@ The three general theorems remain open here. Lean checks the following results.
 - [Orbit closure and equidistribution almost everywhere under measure classification](Math/Dynamics/Ergodic/Action/ComponentOrbit.lean)
 - [Orbit closure, measure classification and equidistribution for periodic orbits](Math/Dynamics/Ergodic/PeriodicOrbit.lean)
 - [The change of time for nearby horocycles](Math/Dynamics/Ergodic/Horocycle/Shearing.lean)
+  and [diagonal invariance from transverse returns](Math/Dynamics/Ergodic/Horocycle/DiagonalInvariance.lean)
