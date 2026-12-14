@@ -237,8 +237,13 @@ public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Dynamics.Ergodic.Shearing.Affine
 public import Math.Dynamics.Ergodic.Shearing.Basic
+public import Math.Dynamics.Ergodic.Shearing.Contracting
+public import Math.Dynamics.Ergodic.Shearing.ContractingUnipotent
+public import Math.Dynamics.Ergodic.Shearing.CosetSamples
 public import Math.Dynamics.Ergodic.Shearing.Descent
+public import Math.Dynamics.Ergodic.Shearing.DilationEscape
 public import Math.Dynamics.Ergodic.Shearing.DilationExit
+public import Math.Dynamics.Ergodic.Shearing.DilationLimit
 public import Math.Dynamics.Ergodic.Shearing.Enlargement
 public import Math.Dynamics.Ergodic.Shearing.Event
 public import Math.Dynamics.Ergodic.Shearing.Exit
@@ -248,6 +253,7 @@ public import Math.Dynamics.Ergodic.Shearing.Interpolation
 public import Math.Dynamics.Ergodic.Shearing.Lift
 public import Math.Dynamics.Ergodic.Shearing.Normalizer
 public import Math.Dynamics.Ergodic.Shearing.PolynomialLimit
+public import Math.Dynamics.Ergodic.Shearing.Scaled
 public import Math.Dynamics.Ergodic.Shearing.Selection
 public import Math.Dynamics.Ergodic.Shearing.Slice
 public import Math.Dynamics.Ergodic.Shearing.Symmetries
