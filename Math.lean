@@ -215,6 +215,7 @@ public import Math.Horocycle
 public import Math.LinearAlgebra.InvariantTests.Adjoint
 public import Math.LinearAlgebra.InvariantTests.Block
 public import Math.LinearAlgebra.InvariantTests.Bounds
+public import Math.LinearAlgebra.InvariantTests.Central
 public import Math.LinearAlgebra.InvariantTests.Continuation
 public import Math.LinearAlgebra.InvariantTests.Degree
 public import Math.LinearAlgebra.InvariantTests.Determinants
@@ -239,10 +240,17 @@ public import Math.LinearAlgebra.Jordan.Regular
 public import Math.LinearAlgebra.Jordan.Shift
 public import Math.LinearAlgebra.Jordan.Split
 public import Math.LinearAlgebra.Jordan.Unipotent
+public import Math.LinearAlgebra.Radical
 public import Math.LinearAlgebra.Radical.Adjoint
 public import Math.LinearAlgebra.Radical.Complement
+public import Math.LinearAlgebra.Radical.Filtration
+public import Math.LinearAlgebra.Radical.Flag
 public import Math.LinearAlgebra.Radical.Matrix
 public import Math.LinearAlgebra.Radical.Nilpotence
+public import Math.LinearAlgebra.Radical.Powers
+public import Math.LinearAlgebra.Radical.Product
+public import Math.LinearAlgebra.Radical.Slice
+public import Math.LinearAlgebra.Radical.Weights
 public import Math.LinearAlgebra.RationalCurves
 public import Math.LinearAlgebra.RationalCurves.Hull
 public import Math.LinearAlgebra.RationalCurves.Interior
