@@ -2,6 +2,7 @@ module -- shake: keep-all -- deprecated_module: ignore
 
 public import Math.Dynamics.Ergodic.Action.Decomposition
 public import Math.Dynamics.Ergodic.Action.Mautner
+public import Math.Dynamics.Ergodic.FlowAverage
 public import Math.Dynamics.Ergodic.HomogeneousMeasure
 public import Math.Dynamics.Ergodic.HomogeneousOrbit
 public import Math.Dynamics.Ergodic.Horocycle.Basic
