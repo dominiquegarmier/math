@@ -32,6 +32,7 @@ public import Math.Dynamics.Ergodic.AlgebraicSupport.LeftInvariant
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Minimal
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Recurrence
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Reduction
+public import Math.Dynamics.Ergodic.AlgebraicSupport.Restriction
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Returns
 public import Math.Dynamics.Ergodic.AlgebraicSupport.RightInvariant
 public import Math.Dynamics.Ergodic.FlowAverage
