@@ -66,6 +66,8 @@ public import Math.Dynamics.Ergodic.LeafEntropy.AverageInvariant
 public import Math.Dynamics.Ergodic.LeafEntropy.BoxCoordinates
 public import Math.Dynamics.Ergodic.LeafEntropy.Bridge
 public import Math.Dynamics.Ergodic.LeafEntropy.Bump
+public import Math.Dynamics.Ergodic.LeafEntropy.ChartComparison
+public import Math.Dynamics.Ergodic.LeafEntropy.ChartDet
 public import Math.Dynamics.Ergodic.LeafEntropy.Coboundary
 public import Math.Dynamics.Ergodic.LeafEntropy.CodeEntropy
 public import Math.Dynamics.Ergodic.LeafEntropy.Comparison
@@ -74,7 +76,10 @@ public import Math.Dynamics.Ergodic.LeafEntropy.Conditional
 public import Math.Dynamics.Ergodic.LeafEntropy.ContractingGroup
 public import Math.Dynamics.Ergodic.LeafEntropy.Coordinates
 public import Math.Dynamics.Ergodic.LeafEntropy.Coupling
+public import Math.Dynamics.Ergodic.LeafEntropy.Diagonal
+public import Math.Dynamics.Ergodic.LeafEntropy.DiagonalGrowth
 public import Math.Dynamics.Ergodic.LeafEntropy.Equality
+public import Math.Dynamics.Ergodic.LeafEntropy.ExpControl
 public import Math.Dynamics.Ergodic.LeafEntropy.Expansion
 public import Math.Dynamics.Ergodic.LeafEntropy.FiniteObservation
 public import Math.Dynamics.Ergodic.LeafEntropy.Free
@@ -89,6 +94,8 @@ public import Math.Dynamics.Ergodic.LeafEntropy.LabelDisintegration
 public import Math.Dynamics.Ergodic.LeafEntropy.Leaf
 public import Math.Dynamics.Ergodic.LeafEntropy.LeafVariation
 public import Math.Dynamics.Ergodic.LeafEntropy.LocalBox
+public import Math.Dynamics.Ergodic.LeafEntropy.MatrixChart
+public import Math.Dynamics.Ergodic.LeafEntropy.MatrixDet
 public import Math.Dynamics.Ergodic.LeafEntropy.MeshLabel
 public import Math.Dynamics.Ergodic.LeafEntropy.MeshShift
 public import Math.Dynamics.Ergodic.LeafEntropy.Modulus
@@ -103,6 +110,7 @@ public import Math.Dynamics.Ergodic.LeafEntropy.Restriction
 public import Math.Dynamics.Ergodic.LeafEntropy.ReturnDepth
 public import Math.Dynamics.Ergodic.LeafEntropy.Returns
 public import Math.Dynamics.Ergodic.LeafEntropy.Split
+public import Math.Dynamics.Ergodic.LeafEntropy.SplitDetBase
 public import Math.Dynamics.Ergodic.LeafEntropy.StableEntropy
 public import Math.Dynamics.Ergodic.LeafEntropy.StableGrid
 public import Math.Dynamics.Ergodic.LeafEntropy.Stationary
