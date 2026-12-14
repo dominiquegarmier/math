@@ -229,6 +229,8 @@ public import Math.Dynamics.Ergodic.Shearing.Interpolation
 public import Math.Dynamics.Ergodic.Shearing.Lift
 public import Math.Dynamics.Ergodic.Shearing.Normalizer
 public import Math.Dynamics.Ergodic.Shearing.PolynomialLimit
+public import Math.Dynamics.Ergodic.Shearing.Selection
+public import Math.Dynamics.Ergodic.Shearing.Slice
 public import Math.Dynamics.Ergodic.Shearing.Symmetries
 public import Math.Dynamics.Ergodic.Shearing.TestLimits
 public import Math.Dynamics.Ergodic.Shearing.UniformReturns
