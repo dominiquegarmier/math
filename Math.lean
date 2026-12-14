@@ -29,6 +29,7 @@ public import Math.Dynamics.Ergodic.Action.UniversalComponents
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Coset
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Ergodic
 public import Math.Dynamics.Ergodic.AlgebraicSupport.LeftInvariant
+public import Math.Dynamics.Ergodic.AlgebraicSupport.Lift
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Minimal
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Recurrence
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Reduction
@@ -249,6 +250,7 @@ public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Dynamics.Ergodic.Shearing.Affine
 public import Math.Dynamics.Ergodic.Shearing.Basic
+public import Math.Dynamics.Ergodic.Shearing.Classification
 public import Math.Dynamics.Ergodic.Shearing.Contracting
 public import Math.Dynamics.Ergodic.Shearing.ContractingUnipotent
 public import Math.Dynamics.Ergodic.Shearing.CosetSamples
