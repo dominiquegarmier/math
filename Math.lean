@@ -127,6 +127,7 @@ public import Math.Dynamics.Ergodic.LeafEntropy.TotalEntropy
 public import Math.Dynamics.Ergodic.LeafEntropy.Tracking
 public import Math.Dynamics.Ergodic.LeafEntropy.Uniqueness
 public import Math.Dynamics.Ergodic.Linearization.Avoidance
+public import Math.Dynamics.Ergodic.Linearization.BoundedSweep
 public import Math.Dynamics.Ergodic.Linearization.ChartComparison
 public import Math.Dynamics.Ergodic.Linearization.Components
 public import Math.Dynamics.Ergodic.Linearization.Coordinates
@@ -147,6 +148,7 @@ public import Math.Dynamics.Ergodic.Linearization.Rank
 public import Math.Dynamics.Ergodic.Linearization.Returns
 public import Math.Dynamics.Ergodic.Linearization.Rigidity
 public import Math.Dynamics.Ergodic.Linearization.Separation
+public import Math.Dynamics.Ergodic.Linearization.Sweep
 public import Math.Dynamics.Ergodic.Linearization.Tangent
 public import Math.Dynamics.Ergodic.Linearization.TranslatedFrame
 public import Math.Dynamics.Ergodic.Linearization.Vague

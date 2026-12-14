@@ -76,11 +76,16 @@ variable {u : ℝ → G} {v : R} (hρ : IsClosedEmbedding ρ)
   (hmin : ∀ J : Subgroup G, HasFiniteVolumeOrbit J x → v ∈ linearTangent ρ J →
     k ≤ Module.finrank ℝ (linearTangent ρ J))
 
-include hρ hu hl ht hmin in
-/-- A weak limit assigns mass zero to the image of all dense lifts
-of one subgroup below the minimal dimension. -/
-theorem measure_denseLifts_image_eq_zero (hv : HasFiniteVolumeOrbit H x)
-    (hd : Module.finrank ℝ (linearTangent ρ H) < k) :
+omit [IsPretransitive G X] in
+include hl in
+private theorem measure_denseLifts_image_eq_zero_of_avoidance
+    (hv : HasFiniteVolumeOrbit H x)
+    {a : ℝ → G} (ha : Continuous a)
+    (ht : Tendsto (timeAverageProbability (q := fun t ↦ a t • x)
+      (ha.smul continuous_const)) l (𝓝 ν))
+    (hw : ∀ K : Set G, IsCompact K → K ⊆ denseLifts u H x → ∀ ε : ℝ, 0 < ε →
+      ∃ U : Set X, IsOpen U ∧ (fun g : G ↦ g • x) '' K ⊆ U ∧
+        ∀ᶠ T in atTop, volume {t ∈ Icc 0 T | a t • x ∈ U} ≤ ENNReal.ofReal (ε * T)) :
     (ν : Measure X) ((fun g : G ↦ g • x) '' denseLifts u H x) = 0 := by
   let _ := borel G
   have : BorelSpace G := ⟨rfl⟩
@@ -88,23 +93,23 @@ theorem measure_denseLifts_image_eq_zero (hv : HasFiniteVolumeOrbit H x)
   intro K hk hK
   apply measure_zero_of_tendsto_of_avoidance hl ht
   intro ε hε
-  obtain ⟨U, ho, hs, hb⟩ := exists_open_avoidance_of_compact_denseLifts hρ hu hv
-    (fun J hJ hv' ↦ hd.trans_le (hmin J hJ hv')) rfl hk hK hε
+  obtain ⟨U, ho, hs, hb⟩ := hw K hk hK ε hε
   refine ⟨U, ho, hs, ?_⟩
-  filter_upwards [eventually_gt_atTop (0 : ℝ)] with T hT
-  have hp : Continuous (fun t ↦ u t • x) := hc.smul continuous_const
+  filter_upwards [hb, eventually_gt_atTop (0 : ℝ)] with T hb' hT
+  have hp : Continuous (fun t ↦ a t • x) := ha.smul continuous_const
   rw [timeAverageMeasure, Measure.map_apply hp.measurable ho.measurableSet,
     ProbabilityTheory.cond_apply measurableSet_Ioc, Real.volume_Ioc, sub_zero,
     ENNReal.inv_mul_le_iff (ENNReal.ofReal_pos.mpr hT).ne' ENNReal.ofReal_ne_top,
     ← ENNReal.ofReal_mul hT.le, mul_comm T]
-  apply (measure_mono _).trans (hb T hT)
+  apply (measure_mono _).trans hb'
   exact fun _ h ↦ ⟨Ioc_subset_Icc_self h.1, h.2⟩
 
-include hρ hu hl ht hmin in
-/-- **Singular avoidance.** At almost every point of a weak limit,
-each finite-volume subgroup orbit in which the line has dense forward
-tails has dimension at least the minimum at the starting point. -/
-theorem ae_dimension_le_of_tendsto_timeAverageProbability :
+omit [SecondCountableTopology X] in
+include hρ hu in
+private theorem ae_dimension_le_of_null_lifts
+    (hz : ∀ H : Subgroup G, HasFiniteVolumeOrbit H x →
+      Module.finrank ℝ (linearTangent ρ H) < k →
+      (ν : Measure X) ((fun g : G ↦ g • x) '' denseLifts u H x) = 0) :
     ∀ᵐ y ∂(ν : Measure X), ∀ J : Subgroup G, HasFiniteVolumeOrbit J y →
       (∀ t, u t ∈ J) → HasDenseTails u J y →
         k ≤ Module.finrank ℝ (linearTangent ρ J) := by
@@ -116,7 +121,7 @@ theorem ae_dimension_le_of_tendsto_timeAverageProbability :
     rw [ae_ball_iff hs]
     intro H hH
     by_cases hd : Module.finrank ℝ (linearTangent ρ H) < k
-    · have hz := measure_denseLifts_image_eq_zero hρ hu hc hl ht hmin hH.1 hd
+    · have hz := hz H hH.1 hd
       exact (show ∀ᵐ y ∂(ν : Measure X),
           y ∉ (fun g : G ↦ g • x) '' denseLifts u H x from
         ae_iff.mpr (by simp only [not_not]; exact hz)).mono fun _ hy _ ↦ hy
@@ -132,5 +137,48 @@ theorem ae_dimension_le_of_tendsto_timeAverageProbability :
   by_contra! hd
   exact hy H hs' ((finrank_linearTangent_map_conj hρ hJ.closed g⁻¹).trans_lt hd)
     ⟨g, hg, rfl⟩
+
+include hρ hu hl ht hmin in
+/-- A weak limit assigns mass zero to the image of all dense lifts
+of one subgroup below the minimal dimension. -/
+theorem measure_denseLifts_image_eq_zero (hv : HasFiniteVolumeOrbit H x)
+    (hd : Module.finrank ℝ (linearTangent ρ H) < k) :
+    (ν : Measure X) ((fun g : G ↦ g • x) '' denseLifts u H x) = 0 := by
+  refine measure_denseLifts_image_eq_zero_of_avoidance hl hv hc ht ?_
+  intro K hk hK ε hε
+  obtain ⟨U, ho, hs, hb⟩ := exists_open_avoidance_of_compact_denseLifts hρ hu hv
+    (fun J hJ hv' ↦ hd.trans_le (hmin J hJ hv')) rfl hk hK hε
+  exact ⟨U, ho, hs, (eventually_gt_atTop _).mono hb⟩
+
+include hρ hu hl ht hmin in
+/-- **Singular avoidance.** At almost every point of a weak limit,
+each finite-volume subgroup orbit in which the line has dense forward
+tails has dimension at least the minimum at the starting point. -/
+theorem ae_dimension_le_of_tendsto_timeAverageProbability :
+    ∀ᵐ y ∂(ν : Measure X), ∀ J : Subgroup G, HasFiniteVolumeOrbit J y →
+      (∀ t, u t ∈ J) → HasDenseTails u J y →
+        k ≤ Module.finrank ℝ (linearTangent ρ J) := by
+  exact ae_dimension_le_of_null_lifts hρ hu
+    fun _ ↦ measure_denseLifts_image_eq_zero hρ hu hc hl ht hmin
+
+include hρ hu hl in
+/-- A polynomial path that spans the adjoint representation avoids all
+orbits below the minimum for normalized subgroups. The dense line can
+be any polynomial one-parameter subgroup with nonzero generator. -/
+theorem ae_dimension_le_of_tendsto_sweep
+    (hne : v ≠ 0) {A : Subgroup G} {a : ℝ → G} {e : ℕ}
+    (ha : IsAdjointSweep ρ A a e)
+    (ht : Tendsto (timeAverageProbability (q := fun t ↦ a t • x)
+      (ha.continuous.smul continuous_const)) l (𝓝 ν))
+    (hsmin : ∀ J : Subgroup G, HasFiniteVolumeOrbit J x → v ∈ linearTangent ρ J →
+      A ≤ Subgroup.normalizer (J : Set G) → k ≤ Module.finrank ℝ (linearTangent ρ J)) :
+    ∀ᵐ y ∂(ν : Measure X), ∀ J : Subgroup G, HasFiniteVolumeOrbit J y →
+      (∀ t, u t ∈ J) → HasDenseTails u J y →
+        k ≤ Module.finrank ℝ (linearTangent ρ J) := by
+  refine ae_dimension_le_of_null_lifts hρ hu fun H hv hd ↦
+    measure_denseLifts_image_eq_zero_of_avoidance hl hv ha.continuous ht ?_
+  intro K hk hK ε hε
+  exact exists_open_sweep_avoidance_of_compact_denseLifts hρ hu hv ha
+    (fun J hJ hv' hN ↦ hd.trans_le (hsmin J hJ hv' hN)) rfl hk hK hne hε
 
 end Ratner

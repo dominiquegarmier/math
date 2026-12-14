@@ -32,17 +32,17 @@ theorem IsPolynomialNorm.max (hf : IsPolynomialNorm d f) (hg : IsPolynomialNorm 
 
 /-- A common scale controls all sets of times at which the smallest
 polynomial norms are separated from size one. -/
-theorem exists_polynomial_visit_bound (d : ℕ) (hε : 0 < ε) :
+theorem exists_polynomial_visit_bound_of_witness (d : ℕ) (hε : 0 < ε) :
     ∃ δ ∈ Ioo (0 : ℝ) 1, ∀ {J : Type*} (F : J → ℝ → ℝ),
       (∀ j, IsPolynomialNorm d (F j)) →
-      (∀ j, 1 ≤ F j 0) → ∀ (E : Set ℝ),
+      ∀ (E : Set ℝ),
       (∀ t ∈ E, ∃ j, F j t < δ) →
       (∀ t ∈ E, ∀ j, F j t ≤ 1 → F j t < δ) →
-      ∀ T : ℝ, 0 < T →
+      ∀ T : ℝ, 0 < T → (∀ j, ∃ t ∈ Icc 0 T, 1 ≤ F j t) →
         volume (Icc 0 T ∩ E) ≤ ENNReal.ofReal (ε * T) := by
   obtain ⟨δ, hδ, h⟩ := exists_polynomial_unmarked_bound 1 d hε one_pos
   refine ⟨δ, hδ, ?_⟩
-  intro J F hf h₀ E he hs T ht
+  intro J F hf E he hs T ht h₀
   let : Preorder J := { le := Eq, le_refl := fun _ ↦ rfl, le_trans := fun _ _ _ ↦ Eq.trans }
   have hk : HasFlagBound (univ : Set J) 1 := by
     intro C _ hc
@@ -51,7 +51,7 @@ theorem exists_polynomial_visit_bound (d : ℕ) (hε : 0 < ε) :
     by_contra hne
     exact (hc ha hb hne).elim hne (fun h ↦ hne (Eq.symm h))
   have hb := h univ F hk (fun i _ ↦ hf i) ht
-    (fun i _ ↦ ⟨0, left_mem_Icc.mpr ht.le, h₀ i⟩)
+    (fun i _ ↦ h₀ i)
   rw [sub_zero] at hb
   refine (measure_mono ?_).trans hb
   rintro t ⟨ht, he'⟩
@@ -60,6 +60,19 @@ theorem exists_polynomial_visit_bound (d : ℕ) (hε : 0 < ε) :
   have hn (j) : j ∉ C := fun hj ↦ (hs t he' j (hc j hj).2).not_ge (hc j hj).1
   obtain ⟨j, hj⟩ := he t he'
   exact (hj.trans hδ.2).not_ge (hl j (mem_univ _) (hn j) fun i hi ↦ (hn i hi).elim)
+
+/-- A bound at the starting point suffices for all positive times. -/
+theorem exists_polynomial_visit_bound (d : ℕ) (hε : 0 < ε) :
+    ∃ δ ∈ Ioo (0 : ℝ) 1, ∀ {J : Type*} (F : J → ℝ → ℝ),
+      (∀ j, IsPolynomialNorm d (F j)) →
+      (∀ j, 1 ≤ F j 0) → ∀ (E : Set ℝ),
+      (∀ t ∈ E, ∃ j, F j t < δ) →
+      (∀ t ∈ E, ∀ j, F j t ≤ 1 → F j t < δ) →
+      ∀ T : ℝ, 0 < T →
+        volume (Icc 0 T ∩ E) ≤ ENNReal.ofReal (ε * T) := by
+  obtain ⟨δ, hδ, h⟩ := exists_polynomial_visit_bound_of_witness d hε
+  exact ⟨δ, hδ, fun F hf h₀ E he hs T ht ↦ h F hf E he hs T ht
+    fun i ↦ ⟨0, left_mem_Icc.mpr ht.le, h₀ i⟩⟩
 
 variable {G R : Type*} [Group G] [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ R]
   {ρ : G →* Rˣ} {B : (Fin k → ℝ) →L[ℝ] R} {L : R →L[ℝ] R} {C η : ℝ}
