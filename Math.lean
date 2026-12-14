@@ -45,8 +45,15 @@ public import Math.Dynamics.Ergodic.Horocycle.TransverseReturns
 public import Math.Dynamics.Ergodic.IdentifyMeasure
 public import Math.Dynamics.Ergodic.LeafEntropy.AtomRatio
 public import Math.Dynamics.Ergodic.LeafEntropy.Coboundary
+public import Math.Dynamics.Ergodic.LeafEntropy.Comparison
 public import Math.Dynamics.Ergodic.LeafEntropy.Conditional
+public import Math.Dynamics.Ergodic.LeafEntropy.Expansion
+public import Math.Dynamics.Ergodic.LeafEntropy.Free
 public import Math.Dynamics.Ergodic.LeafEntropy.Information
+public import Math.Dynamics.Ergodic.LeafEntropy.LabelDisintegration
+public import Math.Dynamics.Ergodic.LeafEntropy.Leaf
+public import Math.Dynamics.Ergodic.LeafEntropy.Modulus
+public import Math.Dynamics.Ergodic.LeafEntropy.Subordinate
 public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Dynamics.Ergodic.TimeAverageLimit
