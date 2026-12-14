@@ -113,6 +113,8 @@ public import Math.Dynamics.Ergodic.LeafEntropy.Support
 public import Math.Dynamics.Ergodic.LeafEntropy.TotalEntropy
 public import Math.Dynamics.Ergodic.LeafEntropy.Tracking
 public import Math.Dynamics.Ergodic.LeafEntropy.Uniqueness
+public import Math.Dynamics.Ergodic.Linearization.LogProduct
+public import Math.Dynamics.Ergodic.Linearization.OrbitVolume
 public import Math.Dynamics.Ergodic.Linearization.Tangent
 public import Math.Dynamics.Ergodic.Nondivergence.Conjugation
 public import Math.Dynamics.Ergodic.Nondivergence.DaniMargulis
