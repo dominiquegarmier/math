@@ -40,5 +40,5 @@ The three general theorems remain open here. Lean checks the following results.
   and [generic points for each component](Math/Dynamics/Ergodic/Action/ComponentOrbit.lean)
 - [Orbit closure and equidistribution almost everywhere under measure classification](Math/Dynamics/Ergodic/Action/ComponentOrbit.lean)
 - [Orbit closure, measure classification and equidistribution for periodic orbits](Math/Dynamics/Ergodic/PeriodicOrbit.lean)
-- [The change of time for nearby horocycles](Math/Dynamics/Ergodic/Horocycle/Shearing.lean)
-  and [diagonal invariance from transverse returns](Math/Dynamics/Ergodic/Horocycle/DiagonalInvariance.lean)
+- [Shearing of nearby horocycles](Math/Dynamics/Ergodic/Horocycle/Shearing.lean)
+  and [diagonal invariance when periodic points have measure zero](Math/Dynamics/Ergodic/Horocycle/TransverseReturns.lean)
