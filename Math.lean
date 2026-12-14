@@ -14,6 +14,8 @@ public import Math.Dynamics.Ergodic.Action.Decomposition
 public import Math.Dynamics.Ergodic.Action.ErgodicIntersection
 public import Math.Dynamics.Ergodic.Action.LocalLift
 public import Math.Dynamics.Ergodic.Action.MapComponents
+public import Math.Dynamics.Ergodic.Action.Matched
+public import Math.Dynamics.Ergodic.Action.MatchedLimit
 public import Math.Dynamics.Ergodic.Action.Mautner
 public import Math.Dynamics.Ergodic.Action.NormalizerReturns
 public import Math.Dynamics.Ergodic.Action.Normalizes
