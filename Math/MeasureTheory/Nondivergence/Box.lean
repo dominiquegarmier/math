@@ -24,32 +24,35 @@ namespace Ratner.Lattice
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- An axis-aligned box with product of half lengths greater than one
-contains a nonzero vector of every unimodular lattice. -/
-theorem exists_vector_in_box (g : SpecialLinearGroup ι ℝ) {a : ι → ℝ}
-    (ha : ∀ i, 0 < a i) (hp : 1 < ∏ i, a i) :
-    ∃ v : ι → ℝ, IsIntegralVector v ∧ v ≠ 0 ∧ ∀ i, |(g.val *ᵥ v) i| ≤ a i := by
+/-- An axis-aligned box contains a nonzero lattice vector if the product
+of the half lengths exceeds the absolute determinant. -/
+theorem exists_vector_in_box_of_det (g : Matrix ι ι ℝ) (hg : g.det ≠ 0)
+    {a : ι → ℝ}
+    (ha : ∀ i, 0 < a i) (hp : |g.det| < ∏ i, a i) :
+    ∃ v : ι → ℝ, IsIntegralVector v ∧ v ≠ 0 ∧ ∀ i, |(g *ᵥ v) i| ≤ a i := by
   let b := Pi.basisFun ℝ ι
-  let s := g.val.mulVecLin ⁻¹' Icc (-a) a
+  let s := g.mulVecLin ⁻¹' Icc (-a) a
   have hc : Convex ℝ s := (convex_Icc _ _).linear_preimage _
   have hs (v) (hv : v ∈ s) : -v ∈ s := by
-    change g.val.mulVecLin (-v) ∈ Icc (-a) a
+    change g.mulVecLin (-v) ∈ Icc (-a) a
     rw [map_neg]
     exact ⟨neg_le_neg hv.2, neg_le.mp hv.1⟩
-  have hd : LinearMap.det g.val.mulVecLin = 1 := by rw [det_mulVecLin, g.property]
+  have hd : LinearMap.det g.mulVecLin = g.det := det_mulVecLin _
   have hv : volume (ZSpan.fundamentalDomain b) * 2 ^ finrank ℝ (ι → ℝ) < volume s := by
     have hF : volume (ZSpan.fundamentalDomain b) = 1 := by
       rw [ZSpan.fundamentalDomain_pi_basisFun, volume_pi_pi]
       simp
     unfold s
-    rw [Measure.addHaar_preimage_linearMap volume (ne_of_eq_of_ne hd one_ne_zero),
-      hd, inv_one, abs_one, ENNReal.ofReal_one, one_mul, hF, one_mul, finrank_pi]
+    rw [Measure.addHaar_preimage_linearMap volume (ne_of_eq_of_ne hd hg),
+      hd, hF, one_mul, finrank_pi]
     rw [← ENNReal.toReal_lt_toReal (by finiteness)
-      (isCompact_Icc.measure_lt_top.ne)]
+      (ENNReal.mul_ne_top ENNReal.ofReal_ne_top isCompact_Icc.measure_lt_top.ne),
+      ENNReal.toReal_mul, ENNReal.toReal_ofReal (abs_nonneg _), abs_inv]
     rw [Real.volume_Icc_pi_toReal (show -a ≤ a from fun i ↦ neg_le_self (ha i).le)]
     simp only [Pi.neg_apply, sub_neg_eq_add, ← two_mul, Finset.prod_mul_distrib,
       Finset.prod_const, Finset.card_univ, ENNReal.toReal_pow, ENNReal.toReal_ofNat]
-    exact lt_mul_of_one_lt_right (by positivity) hp
+    rw [lt_inv_mul_iff₀ (abs_pos.mpr hg), mul_comm |g.det|]
+    exact mul_lt_mul_of_pos_left hp (by positivity)
   have : Countable (Submodule.span ℤ (range b)).toAddSubgroup :=
     (b.restrictScalars ℤ).equivFun.injective.countable
   obtain ⟨v, hne, hmem⟩ := exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure
@@ -61,6 +64,13 @@ theorem exists_vector_in_box (g : SpecialLinearGroup ι ℝ) {a : ι → ℝ}
     exact ⟨z, by simpa [b] using hz⟩
   intro i
   exact abs_le.mpr ⟨hmem.1 i, hmem.2 i⟩
+
+/-- An axis-aligned box with product of half lengths greater than one
+contains a nonzero vector of every unimodular lattice. -/
+theorem exists_vector_in_box (g : SpecialLinearGroup ι ℝ) {a : ι → ℝ}
+    (ha : ∀ i, 0 < a i) (hp : 1 < ∏ i, a i) :
+    ∃ v : ι → ℝ, IsIntegralVector v ∧ v ≠ 0 ∧ ∀ i, |(g.val *ᵥ v) i| ≤ a i :=
+  exists_vector_in_box_of_det g.val (by simp) ha (by simpa using hp)
 
 /-- Matrices with diagonal entries bounded away from zero are invertible
 when all the other entries are sufficiently small. -/
@@ -94,10 +104,10 @@ theorem exists_off_diag_bound (ι : Type*) [Fintype ι] [DecidableEq ι] {δ : �
   exact h hm (by rw [Matrix.det_mul, hz, zero_mul])
 
 private theorem exists_near_axis {δ r : ℝ} (hr : r ∈ Ioo 0 δ)
-    {g : SpecialLinearGroup ι ℝ}
-    (h : ∀ v : ι → ℝ, IsIntegralVector v → v ≠ 0 → δ ≤ ‖g.val *ᵥ v‖) (j : ι) :
-    ∃ v : ι → ℝ, IsIntegralVector v ∧ δ ≤ |(g.val *ᵥ v) j| ∧
-      ∀ i, |(g.val *ᵥ v) i| ≤ if i = j then 2 / r ^ (Fintype.card ι - 1) else r := by
+    {g : Matrix ι ι ℝ} (hg : g.det ≠ 0) (hg' : |g.det| ≤ 1)
+    (h : ∀ v : ι → ℝ, IsIntegralVector v → v ≠ 0 → δ ≤ ‖g *ᵥ v‖) (j : ι) :
+    ∃ v : ι → ℝ, IsIntegralVector v ∧ δ ≤ |(g *ᵥ v) j| ∧
+      ∀ i, |(g *ᵥ v) i| ≤ if i = j then 2 / r ^ (Fintype.card ι - 1) else r := by
   let M := 2 / r ^ (Fintype.card ι - 1)
   let a (i : ι) := if i = j then M else r
   have hr0 := hr.1
@@ -114,7 +124,7 @@ private theorem exists_near_axis {δ r : ℝ} (hr : r ∈ Ioo 0 δ)
     unfold M
     rw [div_mul_cancel₀ _ (by positivity)]
     norm_num
-  obtain ⟨v, hv, hne, hbox⟩ := exists_vector_in_box g ha hp
+  obtain ⟨v, hv, hne, hbox⟩ := exists_vector_in_box_of_det g hg ha (hg'.trans_lt hp)
   refine ⟨v, hv, ?_, hbox⟩
   by_contra! hsmall
   apply (h v hv hne).not_gt
@@ -135,29 +145,30 @@ private theorem exists_near_axis {δ r : ℝ} (hr : r ∈ Ioo 0 δ)
 @[simp] theorem det_realMatrix (A : Matrix ι ι ℤ) : (realMatrix A).det = A.det :=
   ((Int.castRingHom ℝ).map_det A).symm
 
-/-- A uniform lower bound on nonzero vectors gives a basis of bounded
-vectors over the reals. Its integer columns need not have determinant one. -/
-theorem exists_bounded_frame (ι : Type*) [Fintype ι] [DecidableEq ι] {δ : ℝ} (hδ : 0 < δ) :
-    ∃ M : ℝ, 0 ≤ M ∧ ∀ g : SpecialLinearGroup ι ℝ,
-      (∀ v : ι → ℝ, IsIntegralVector v → v ≠ 0 → δ ≤ ‖g.val *ᵥ v‖) →
-      ∃ A : Matrix ι ι ℤ, A.det ≠ 0 ∧ ‖g.val * realMatrix A‖ ≤ M := by
+/-- A determinant bound and a uniform lower bound on lengths give
+independent lattice vectors of bounded norm. -/
+theorem exists_bounded_frame_of_det (ι : Type*) [Fintype ι] [DecidableEq ι] {δ : ℝ} (hδ : 0 < δ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ g : Matrix ι ι ℝ, g.det ≠ 0 → |g.det| ≤ 1 →
+      (∀ v : ι → ℝ, IsIntegralVector v → v ≠ 0 → δ ≤ ‖g *ᵥ v‖) →
+      ∃ A : Matrix ι ι ℤ, A.det ≠ 0 ∧ ‖g * realMatrix A‖ ≤ M := by
   obtain ⟨r, hr, hdet⟩ := exists_off_diag_bound ι hδ
   let M := 2 / r ^ (Fintype.card ι - 1)
   have hM := hr.1.le.trans (le_max_right M r)
-  refine ⟨max M r, hM, fun g h ↦ ?_⟩
-  choose v hv hdiag hbox using exists_near_axis hr h
+  refine ⟨max M r, hM, fun g hg hg' h ↦ ?_⟩
+  choose v hv hdiag hbox using exists_near_axis hr hg hg' h
   choose z hz using fun i j ↦ hv j i
   let A := Matrix.of z
-  have he (i j : ι) : (g.val * realMatrix A) i j = (g.val *ᵥ v j) i := by
+  have he (i j : ι) : (g * realMatrix A) i j = (g *ᵥ v j) i := by
     simp only [Matrix.mul_apply, realMatrix_apply, A, Matrix.of_apply, hz, mulVec, dotProduct]
   refine ⟨A, ?_, ?_⟩
-  · have hne : (g.val * realMatrix A).det ≠ 0 := by
+  · have hne : (g * realMatrix A).det ≠ 0 := by
       apply hdet
       · exact fun i ↦ by rw [he]; exact hdiag i
       intro i j hij
       rw [he]
       exact (hbox j i).trans (by rw [ite_eq_right hij])
-    simpa [det_mul] using hne
+    intro hz
+    exact hne (by rw [det_mul, det_realMatrix, hz, Int.cast_zero, mul_zero])
   apply (Matrix.norm_le_iff hM).mpr
   intro i j
   rw [he, Real.norm_eq_abs]
@@ -165,5 +176,14 @@ theorem exists_bounded_frame (ι : Type*) [Fintype ι] [DecidableEq ι] {δ : �
   split
   · exact le_max_left ..
   · exact le_max_right ..
+
+/-- A uniform lower bound on nonzero vectors gives a basis of bounded
+vectors over the reals. Its integer columns need not have determinant one. -/
+theorem exists_bounded_frame (ι : Type*) [Fintype ι] [DecidableEq ι] {δ : ℝ} (hδ : 0 < δ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ g : SpecialLinearGroup ι ℝ,
+      (∀ v : ι → ℝ, IsIntegralVector v → v ≠ 0 → δ ≤ ‖g.val *ᵥ v‖) →
+      ∃ A : Matrix ι ι ℤ, A.det ≠ 0 ∧ ‖g.val * realMatrix A‖ ≤ M := by
+  obtain ⟨M, hM, h⟩ := exists_bounded_frame_of_det ι hδ
+  exact ⟨M, hM, fun g ↦ h g.val (by simp) (by simp)⟩
 
 end Ratner.Lattice

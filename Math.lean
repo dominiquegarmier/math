@@ -90,7 +90,10 @@ public import Math.Dynamics.Ergodic.LeafEntropy.TotalEntropy
 public import Math.Dynamics.Ergodic.LeafEntropy.Uniqueness
 public import Math.Dynamics.Ergodic.Nondivergence.Conjugation
 public import Math.Dynamics.Ergodic.Nondivergence.DaniMargulis
+public import Math.Dynamics.Ergodic.Nondivergence.Exponential
+public import Math.Dynamics.Ergodic.Nondivergence.Logarithms
 public import Math.Dynamics.Ergodic.Nondivergence.Mahler
+public import Math.Dynamics.Ergodic.Nondivergence.SmallLog
 public import Math.Dynamics.Ergodic.Nondivergence.Unimodular
 public import Math.Dynamics.Ergodic.Normal.ClosedOrbit
 public import Math.Dynamics.Ergodic.Normal.Coset
@@ -123,12 +126,16 @@ public import Math.LinearAlgebra.Unipotent.Separation.Interpolation
 public import Math.LinearAlgebra.Unipotent.Separation.Translations
 public import Math.MeasureTheory.Nondivergence.Bisection
 public import Math.MeasureTheory.Nondivergence.Box
+public import Math.MeasureTheory.Nondivergence.Central
+public import Math.MeasureTheory.Nondivergence.Commuting
 public import Math.MeasureTheory.Nondivergence.Discrete
 public import Math.MeasureTheory.Nondivergence.Flag
 public import Math.MeasureTheory.Nondivergence.Height
 public import Math.MeasureTheory.Nondivergence.Integral
+public import Math.MeasureTheory.Nondivergence.LocalHeight
 public import Math.MeasureTheory.Nondivergence.Minors
 public import Math.MeasureTheory.Nondivergence.Polynomial
+public import Math.MeasureTheory.Nondivergence.Projection
 public import Math.MeasureTheory.Nondivergence.Representatives
 public import Math.MeasureTheory.Polynomial.Family
 public import Math.MeasureTheory.Polynomial.Sublevel
