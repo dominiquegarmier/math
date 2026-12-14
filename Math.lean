@@ -217,6 +217,10 @@ public import Math.LinearAlgebra.Jordan.Regular
 public import Math.LinearAlgebra.Jordan.Shift
 public import Math.LinearAlgebra.Jordan.Split
 public import Math.LinearAlgebra.Jordan.Unipotent
+public import Math.LinearAlgebra.Radical.Adjoint
+public import Math.LinearAlgebra.Radical.Complement
+public import Math.LinearAlgebra.Radical.Matrix
+public import Math.LinearAlgebra.Radical.Nilpotence
 public import Math.LinearAlgebra.RationalCurves
 public import Math.LinearAlgebra.RationalCurves.Hull
 public import Math.LinearAlgebra.RationalCurves.Interior
