@@ -93,12 +93,4 @@ theorem exists_polynomial_linearMap {f : ℝ → ι → ℝ} (h : IsPolynomialPa
   have hsum : ∑ i, f t i • b i = f t := by simpa [b] using b.sum_repr (f t)
   simpa [eval_finsetSum, he, map_sum, map_smul] using congrArg ℓ hsum
 
-/-- The same bound holds for linear functionals on matrices. -/
-theorem exists_polynomial_matrix {κ : Type*} [Finite κ] {M : ℝ → Matrix ι κ ℝ}
-    (h : IsPolynomialPath d (fun t ↦ Function.uncurry (M t)))
-    (ℓ : Matrix ι κ ℝ →ₗ[ℝ] ℝ) :
-    ∃ p : ℝ[X], p.natDegree ≤ d ∧ ∀ t, p.eval t = ℓ (M t) :=
-  h.exists_polynomial_linearMap
-    (ℓ ∘ₗ (Matrix.ofLinearEquiv ℝ).toLinearMap ∘ₗ (LinearEquiv.curry ℝ ℝ ι κ).toLinearMap)
-
 end Ratner.IsPolynomialPath
