@@ -9,6 +9,7 @@ public import Math.Dynamics.Ergodic.Action.ComponentUniqueness
 public import Math.Dynamics.Ergodic.Action.ConnectedOrbit
 public import Math.Dynamics.Ergodic.Action.Contraction
 public import Math.Dynamics.Ergodic.Action.Decomposition
+public import Math.Dynamics.Ergodic.Action.ErgodicIntersection
 public import Math.Dynamics.Ergodic.Action.LocalLift
 public import Math.Dynamics.Ergodic.Action.Mautner
 public import Math.Dynamics.Ergodic.Action.OrbitChart
@@ -16,9 +17,13 @@ public import Math.Dynamics.Ergodic.Action.Recurrence
 public import Math.Dynamics.Ergodic.Action.ThickPart
 public import Math.Dynamics.Ergodic.Action.Transitive
 public import Math.Dynamics.Ergodic.Action.Translate
+public import Math.Dynamics.Ergodic.AlgebraicSupport.Coset
+public import Math.Dynamics.Ergodic.AlgebraicSupport.Ergodic
 public import Math.Dynamics.Ergodic.AlgebraicSupport.LeftInvariant
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Minimal
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Recurrence
+public import Math.Dynamics.Ergodic.AlgebraicSupport.Reduction
+public import Math.Dynamics.Ergodic.AlgebraicSupport.Returns
 public import Math.Dynamics.Ergodic.AlgebraicSupport.RightInvariant
 public import Math.Dynamics.Ergodic.FlowAverage
 public import Math.Dynamics.Ergodic.GeneratedByFlows

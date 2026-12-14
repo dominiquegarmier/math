@@ -35,3 +35,7 @@ The proof uses [shearing](Math/Dynamics/Ergodic/Horocycle/Shearing.lean) as in
 In this case, [contraction](Math/Dynamics/Ergodic/Action/Contraction.lean) suffices
 to identify the ambient probability after the diagonal symmetry is known.
 For a concrete example, see [the standard lattice](Math/Horocycle.lean).
+
+The general proof now includes [minimal algebraic support](Math/Dynamics/Ergodic/AlgebraicSupport/Reduction.lean),
+the [leaf entropy bound and its equality case](Math/Dynamics/Ergodic/LeafEntropy/Equality.lean),
+and [nondivergence for discrete matrix displacements](Math/Dynamics/Ergodic/Nondivergence/Conjugation.lean).
