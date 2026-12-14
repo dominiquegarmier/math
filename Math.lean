@@ -230,6 +230,7 @@ public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Dynamics.Ergodic.Shearing.Affine
 public import Math.Dynamics.Ergodic.Shearing.Basic
 public import Math.Dynamics.Ergodic.Shearing.Descent
+public import Math.Dynamics.Ergodic.Shearing.DilationExit
 public import Math.Dynamics.Ergodic.Shearing.Enlargement
 public import Math.Dynamics.Ergodic.Shearing.Event
 public import Math.Dynamics.Ergodic.Shearing.Exit
@@ -338,6 +339,7 @@ public import Math.LinearAlgebra.Unipotent.Separation.Interpolation
 public import Math.LinearAlgebra.Unipotent.Separation.Translations
 public import Math.LinearAlgebra.Unipotent.WordPaths
 public import Math.MeasureTheory.Doubling.Covering
+public import Math.MeasureTheory.Doubling.Dilation
 public import Math.MeasureTheory.Doubling.Maximal
 public import Math.MeasureTheory.Doubling.Pairs
 public import Math.MeasureTheory.Doubling.Visits
