@@ -92,12 +92,14 @@ public import Math.LinearAlgebra.Unipotent.Matrix
 public import Math.LinearAlgebra.Unipotent.Polynomial
 public import Math.LinearAlgebra.Unipotent.Proper
 public import Math.MeasureTheory.Nondivergence.Bisection
+public import Math.MeasureTheory.Nondivergence.Box
 public import Math.MeasureTheory.Nondivergence.Discrete
 public import Math.MeasureTheory.Nondivergence.Flag
 public import Math.MeasureTheory.Nondivergence.Height
 public import Math.MeasureTheory.Nondivergence.Integral
 public import Math.MeasureTheory.Nondivergence.Minors
 public import Math.MeasureTheory.Nondivergence.Polynomial
+public import Math.MeasureTheory.Nondivergence.Representatives
 public import Math.MeasureTheory.Polynomial.Family
 public import Math.MeasureTheory.Polynomial.Sublevel
 public import Math.Topology.Algebra.Group.DiscreteStabilizer
