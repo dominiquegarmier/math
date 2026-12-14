@@ -64,6 +64,9 @@ public import Math.Dynamics.Ergodic.LeafEntropy.Modulus
 public import Math.Dynamics.Ergodic.LeafEntropy.Stationary
 public import Math.Dynamics.Ergodic.LeafEntropy.Subordinate
 public import Math.Dynamics.Ergodic.LeafEntropy.Uniqueness
+public import Math.Dynamics.Ergodic.Normal.Finite
+public import Math.Dynamics.Ergodic.Normal.Lift
+public import Math.Dynamics.Ergodic.Normal.OrbitSection
 public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Dynamics.Ergodic.TimeAverageLimit
