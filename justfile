@@ -18,9 +18,9 @@ build:
 module name:
     {{ lake }} build --wfail +{{ quote(name) }}
 
-# Check a Lean file with the current project dependencies.
+# Check one file with the project options. Build its imports if necessary.
 file path:
-    {{ lake }} env lean -DautoImplicit=false -Dlinter.mathlibStandardSet=true {{ quote(path) }}
+    {{ lake }} lean {{ quote(path) }}
 
 # Update the imports in Math.lean and apply Mathlib's automatic style fixes.
 fmt:

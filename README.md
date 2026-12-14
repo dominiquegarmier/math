@@ -26,7 +26,7 @@ the pinned Tau Ceti release. Put new proofs in [Math/](Math/).
 
 - `just fmt` updates [Math.lean](Math.lean) and applies the automatic style fixes.
 - `just module Math.Ratner` builds one module and its imports.
-- `just file Math/Horocycle.lean` checks a file against the current build.
+- `just file Math/Horocycle.lean` builds any missing imports and checks one file.
 - `just ratner` checks the [original roadmap statements](scripts/Ratner.lean).
 - `just check` builds the library, runs the linters, audits the axioms, and runs `just ratner`.
 - `just replay` exports the three proofs and checks them again with the Lean kernel.
