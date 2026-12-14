@@ -149,6 +149,7 @@ public import Math.Dynamics.Ergodic.Normal.Weighted
 public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Dynamics.Ergodic.Shearing.Basic
+public import Math.Dynamics.Ergodic.Shearing.Enlargement
 public import Math.Dynamics.Ergodic.Shearing.Exit
 public import Math.Dynamics.Ergodic.Shearing.Fibers
 public import Math.Dynamics.Ergodic.Shearing.Interpolation
