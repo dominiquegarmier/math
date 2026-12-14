@@ -126,11 +126,17 @@ public import Math.Dynamics.Ergodic.LeafEntropy.Support
 public import Math.Dynamics.Ergodic.LeafEntropy.TotalEntropy
 public import Math.Dynamics.Ergodic.LeafEntropy.Tracking
 public import Math.Dynamics.Ergodic.LeafEntropy.Uniqueness
+public import Math.Dynamics.Ergodic.Linearization.Avoidance
 public import Math.Dynamics.Ergodic.Linearization.ChartComparison
 public import Math.Dynamics.Ergodic.Linearization.Coordinates
+public import Math.Dynamics.Ergodic.Linearization.Countable
+public import Math.Dynamics.Ergodic.Linearization.DenseLifts
 public import Math.Dynamics.Ergodic.Linearization.Displacement
 public import Math.Dynamics.Ergodic.Linearization.ExpDiff
+public import Math.Dynamics.Ergodic.Linearization.Incidence
+public import Math.Dynamics.Ergodic.Linearization.Isolation
 public import Math.Dynamics.Ergodic.Linearization.LogProduct
+public import Math.Dynamics.Ergodic.Linearization.Minors
 public import Math.Dynamics.Ergodic.Linearization.OrbitVolume
 public import Math.Dynamics.Ergodic.Linearization.PatchLimit
 public import Math.Dynamics.Ergodic.Linearization.PatchVolume
@@ -139,7 +145,9 @@ public import Math.Dynamics.Ergodic.Linearization.Returns
 public import Math.Dynamics.Ergodic.Linearization.Rigidity
 public import Math.Dynamics.Ergodic.Linearization.Separation
 public import Math.Dynamics.Ergodic.Linearization.Tangent
+public import Math.Dynamics.Ergodic.Linearization.TranslatedFrame
 public import Math.Dynamics.Ergodic.Linearization.Vague
+public import Math.Dynamics.Ergodic.Linearization.Visit
 public import Math.Dynamics.Ergodic.Nondivergence.Conjugation
 public import Math.Dynamics.Ergodic.Nondivergence.DaniMargulis
 public import Math.Dynamics.Ergodic.Nondivergence.Exponential
