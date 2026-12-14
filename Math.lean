@@ -62,6 +62,7 @@ public import Math.Dynamics.Ergodic.IdentifyMeasure
 public import Math.Dynamics.Ergodic.LeafEntropy.AtomRatio
 public import Math.Dynamics.Ergodic.LeafEntropy.Average
 public import Math.Dynamics.Ergodic.LeafEntropy.AverageInvariant
+public import Math.Dynamics.Ergodic.LeafEntropy.BoxCoordinates
 public import Math.Dynamics.Ergodic.LeafEntropy.Bridge
 public import Math.Dynamics.Ergodic.LeafEntropy.Coboundary
 public import Math.Dynamics.Ergodic.LeafEntropy.CodeEntropy
@@ -77,15 +78,18 @@ public import Math.Dynamics.Ergodic.LeafEntropy.FullStable
 public import Math.Dynamics.Ergodic.LeafEntropy.Future
 public import Math.Dynamics.Ergodic.LeafEntropy.Generating
 public import Math.Dynamics.Ergodic.LeafEntropy.GeneratorRate
+public import Math.Dynamics.Ergodic.LeafEntropy.Growth
 public import Math.Dynamics.Ergodic.LeafEntropy.Information
 public import Math.Dynamics.Ergodic.LeafEntropy.Invariance
 public import Math.Dynamics.Ergodic.LeafEntropy.LabelDisintegration
 public import Math.Dynamics.Ergodic.LeafEntropy.Leaf
+public import Math.Dynamics.Ergodic.LeafEntropy.LeafVariation
 public import Math.Dynamics.Ergodic.LeafEntropy.LocalBox
 public import Math.Dynamics.Ergodic.LeafEntropy.MeshLabel
 public import Math.Dynamics.Ergodic.LeafEntropy.MeshShift
 public import Math.Dynamics.Ergodic.LeafEntropy.Modulus
 public import Math.Dynamics.Ergodic.LeafEntropy.Monotonicity
+public import Math.Dynamics.Ergodic.LeafEntropy.NormBounds
 public import Math.Dynamics.Ergodic.LeafEntropy.Observation
 public import Math.Dynamics.Ergodic.LeafEntropy.OrbitLabel
 public import Math.Dynamics.Ergodic.LeafEntropy.RelativeProduct
@@ -93,6 +97,7 @@ public import Math.Dynamics.Ergodic.LeafEntropy.RestrictedFuture
 public import Math.Dynamics.Ergodic.LeafEntropy.Restriction
 public import Math.Dynamics.Ergodic.LeafEntropy.ReturnDepth
 public import Math.Dynamics.Ergodic.LeafEntropy.Returns
+public import Math.Dynamics.Ergodic.LeafEntropy.Split
 public import Math.Dynamics.Ergodic.LeafEntropy.StableGrid
 public import Math.Dynamics.Ergodic.LeafEntropy.Stationary
 public import Math.Dynamics.Ergodic.LeafEntropy.Subordinate
