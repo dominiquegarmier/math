@@ -74,6 +74,8 @@ public import Math.Dynamics.Ergodic.LeafEntropy.Subordinate
 public import Math.Dynamics.Ergodic.LeafEntropy.Support
 public import Math.Dynamics.Ergodic.LeafEntropy.Uniqueness
 public import Math.Dynamics.Ergodic.Nondivergence.Conjugation
+public import Math.Dynamics.Ergodic.Nondivergence.DaniMargulis
+public import Math.Dynamics.Ergodic.Nondivergence.Mahler
 public import Math.Dynamics.Ergodic.Nondivergence.Unimodular
 public import Math.Dynamics.Ergodic.Normal.ClosedOrbit
 public import Math.Dynamics.Ergodic.Normal.Coset
