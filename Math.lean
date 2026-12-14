@@ -130,7 +130,10 @@ public import Math.Dynamics.Ergodic.Linearization.ChartComparison
 public import Math.Dynamics.Ergodic.Linearization.Coordinates
 public import Math.Dynamics.Ergodic.Linearization.LogProduct
 public import Math.Dynamics.Ergodic.Linearization.OrbitVolume
+public import Math.Dynamics.Ergodic.Linearization.PatchVolume
+public import Math.Dynamics.Ergodic.Linearization.Rank
 public import Math.Dynamics.Ergodic.Linearization.Tangent
+public import Math.Dynamics.Ergodic.Linearization.Vague
 public import Math.Dynamics.Ergodic.Nondivergence.Conjugation
 public import Math.Dynamics.Ergodic.Nondivergence.DaniMargulis
 public import Math.Dynamics.Ergodic.Nondivergence.Exponential
