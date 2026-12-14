@@ -26,17 +26,16 @@ variable {E : Type*} [NormedRing E] [NormedAlgebra ℝ E] [FiniteDimensional ℝ
   (hn : s ∈ Subgroup.normalizer (P : Set Eˣ)) (hp : P ≤ contractingSubgroup s⁻¹)
   (hj : Tendsto j atTop atTop)
   (hg : Tendsto (fun n ↦ (s ^ j n)⁻¹ * g n * s ^ j n) atTop (𝓝 w))
-  (h : CompactTests P s j g)
 
-include hc hn hp hj hg h
+include hc hn hp hj hg
 
-theorem CompactTests.factor {p : Eˣ} (hpp : p ∈ P)
+theorem CompactTest.factor {p : Eˣ} (h : CompactTest P s j g p) (hpp : p ∈ P)
     (he : IsUnit (elimination C ((p * w * p⁻¹ : Eˣ) : E)))
     (hf : IsUnit (positiveFactor C ((p * w * p⁻¹ : Eˣ) : E))) :
     HasNonpositiveFactor C P ((p * w : Eˣ) : E) := by
   have := FiniteDimensional.completeSpace ℝ E
   have : FirstCountableTopology Eˣ := Units.isOpenEmbedding_val.isEmbedding.firstCountableTopology
-  obtain ⟨φ, q, a, hφ, hq, ht⟩ := h.subseq hpp
+  obtain ⟨φ, q, a, hφ, hq, ht⟩ := h.subseq
   let r (n : ℕ) := p * ((s ^ j (φ n))⁻¹ * q n * s ^ j (φ n))
   have hr (n : ℕ) : r n ∈ P :=
     P.mul_mem hpp ((Subgroup.mem_normalizer_iff''.mp (pow_mem hn _) _).mp (hq n))
@@ -59,7 +58,9 @@ theorem CompactTests.factor {p : Eˣ} (hpp : p ∈ P)
   exact htm
 
 /-- Once `w` is contracted, a neighborhood of each translate admits factorizations. -/
-theorem CompactTests.eventually_factor (hw : w ∈ contractingSubgroup s) (p : Eˣ) (hpp : p ∈ P) :
+theorem eventually_factor_of_small_tests
+    (h : ∀ᶠ q in 𝓝 (1 : Eˣ), q ∈ P → CompactTest P s j g q)
+    (hw : w ∈ contractingSubgroup s) (p : Eˣ) (hpp : p ∈ P) :
     ∀ᶠ m : ℕ in atTop, ∀ᶠ r in 𝓝 (1 : Eˣ), r ∈ P →
       HasNonpositiveFactor C P ((r * (p * (s ^ m * w * (s ^ m)⁻¹)) : Eˣ) : E) := by
   let f (z : Eˣ × Eˣ) := (((z.2 * p) * z.1 * (z.2 * p)⁻¹ : Eˣ) : E)
@@ -67,14 +68,29 @@ theorem CompactTests.eventually_factor (hw : w ∈ contractingSubgroup s) (p : E
     have hcont : Continuous f := by unfold f; fun_prop
     simpa only [f, one_mul, mul_one, mul_inv_cancel, Units.val_one] using hcont.tendsto (1, 1)
   rw [nhds_prod_eq] at ht
+  have ht' : Tendsto (fun m : ℕ ↦ (s ^ m)⁻¹ * p * s ^ m) atTop (𝓝 1) := by
+    simpa only [inv_pow, inv_inv] using (mem_contractingSubgroup_iff _ p).mp (hp hpp)
+  obtain ⟨U, hu, hh, htest⟩ := mem_nhds_iff.mp h
   filter_upwards [((mem_contractingSubgroup_iff s w).mp hw).eventually
-    (ht.eventually (eventually_unit_elimination C)).curry] with m hm
-  filter_upwards [hm] with r hr hrp
+    (ht.eventually (eventually_unit_elimination C)).curry,
+    ht'.eventually (eventually_mem_set.mpr (hh.mem_nhds htest))] with m hm hup
+  have hv : ∀ᶠ r in 𝓝 (1 : Eˣ), (s ^ m)⁻¹ * (r * p) * s ^ m ∈ U := by
+    have hcont : Continuous fun r ↦ (s ^ m)⁻¹ * (r * p) * s ^ m := by fun_prop
+    exact hcont.continuousAt (hh.mem_nhds (by simpa only [one_mul] using hup))
+  filter_upwards [hm, hv] with r hr hur hrp
+  have test : CompactTest P s j g ((s ^ m)⁻¹ * (r * p) * s ^ m) :=
+    hu hur ((Subgroup.mem_normalizer_iff''.mp (pow_mem hn m) _).mp (P.mul_mem hrp hpp))
   have hg' : Tendsto (fun n ↦ (s ^ j n)⁻¹ * (s ^ m * g n * (s ^ m)⁻¹) * s ^ j n)
       atTop (𝓝 (s ^ m * w * (s ^ m)⁻¹)) := by
     refine ((hg.const_mul (s ^ m)).mul_const (s ^ m)⁻¹).congr' ?_
     exact Eventually.of_forall fun n ↦ by group
   rw [← mul_assoc]
-  exact CompactTests.factor C hc hn hp hj hg' (h.conj hn m) (P.mul_mem hrp hpp) hr.1 hr.2
+  exact CompactTest.factor C hc hn hp hj hg' (test.conj hn) (P.mul_mem hrp hpp) hr.1 hr.2
+
+theorem CompactTests.eventually_factor (h : CompactTests P s j g)
+    (hw : w ∈ contractingSubgroup s) (p : Eˣ) (hpp : p ∈ P) :
+    ∀ᶠ m : ℕ in atTop, ∀ᶠ r in 𝓝 (1 : Eˣ), r ∈ P →
+      HasNonpositiveFactor C P ((r * (p * (s ^ m * w * (s ^ m)⁻¹)) : Eˣ) : E) :=
+  eventually_factor_of_small_tests C hc hn hp hj hg (Eventually.of_forall h) hw p hpp
 
 end Ratner.Opposite

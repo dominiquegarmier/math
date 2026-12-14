@@ -173,7 +173,9 @@ public import Math.Dynamics.Ergodic.Normal.OrbitSection
 public import Math.Dynamics.Ergodic.Normal.Relative
 public import Math.Dynamics.Ergodic.Normal.RightScale
 public import Math.Dynamics.Ergodic.Normal.Weighted
+public import Math.Dynamics.Ergodic.Opposite.AlgebraicObstruction
 public import Math.Dynamics.Ergodic.Opposite.Ambient
+public import Math.Dynamics.Ergodic.Opposite.BlockDetection
 public import Math.Dynamics.Ergodic.Opposite.CentralErgodic
 public import Math.Dynamics.Ergodic.Opposite.CommGroup
 public import Math.Dynamics.Ergodic.Opposite.Commutator
@@ -195,6 +197,7 @@ public import Math.Dynamics.Ergodic.Opposite.CoreSubgroup
 public import Math.Dynamics.Ergodic.Opposite.CoreTests
 public import Math.Dynamics.Ergodic.Opposite.DerivativeLie
 public import Math.Dynamics.Ergodic.Opposite.DetWeights
+public import Math.Dynamics.Ergodic.Opposite.DeterminantLimits
 public import Math.Dynamics.Ergodic.Opposite.Entropy
 public import Math.Dynamics.Ergodic.Opposite.Escape
 public import Math.Dynamics.Ergodic.Opposite.ExpLines
@@ -209,6 +212,9 @@ public import Math.Dynamics.Ergodic.Opposite.LieCovariance
 public import Math.Dynamics.Ergodic.Opposite.LocalSymmetry
 public import Math.Dynamics.Ergodic.Opposite.NegativeGroup
 public import Math.Dynamics.Ergodic.Opposite.Normal
+public import Math.Dynamics.Ergodic.Opposite.PolynomialConjugation
+public import Math.Dynamics.Ergodic.Opposite.PolynomialDiagonal
+public import Math.Dynamics.Ergodic.Opposite.PolynomialLimits
 public import Math.Dynamics.Ergodic.Opposite.PositiveElimination
 public import Math.Dynamics.Ergodic.Opposite.PositiveProjection
 public import Math.Dynamics.Ergodic.Opposite.RestrictionGL
