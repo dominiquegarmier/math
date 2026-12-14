@@ -139,7 +139,10 @@ public import Math.Dynamics.Ergodic.Normal.Weighted
 public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Dynamics.Ergodic.Shearing.Basic
+public import Math.Dynamics.Ergodic.Shearing.Exit
 public import Math.Dynamics.Ergodic.Shearing.Fibers
+public import Math.Dynamics.Ergodic.Shearing.Interpolation
+public import Math.Dynamics.Ergodic.Shearing.Lift
 public import Math.Dynamics.Ergodic.Shearing.UniformReturns
 public import Math.Dynamics.Ergodic.TimeAverageLimit
 public import Math.Dynamics.Ergodic.TimeScale
