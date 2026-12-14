@@ -58,6 +58,19 @@ theorem contracting_inter_coreTests (hn : s ∈ Subgroup.normalizer (P : Set G))
     rw [map_one]
     exact one_mem_nonpositive _
 
+/-- When the obstruction is the full group, all negative directions lie in the core. -/
+theorem negative_le_of_coreTests_eq_univ [ConnectedSpace P] (hc : IsClosed (P : Set G))
+    (hn : s ∈ Subgroup.normalizer (P : Set G)) (he : coreTests C P = univ) :
+    ∀ x ∈ ambientSpace ρ, Tendsto (fun n ↦ (conjLinear (ρ s))^[n] x) atTop (𝓝 0) →
+      x ∈ restrictedSpace C P := by
+  have ht := contracting_inter_coreTests C hρ hn
+  rw [he, inter_univ] at ht
+  have hle : contractingSubgroup s ≤ restrictedGroup C P := ht.le
+  intro x hx hv
+  have hm := (mem_lie_contractingSubgroup C hρ).mpr ⟨hx, hv⟩
+  exact ((mem_lie_restrictedGroup C hρ hc x).mp
+    (Subgroup.linearLieSubalgebra_mono (Subgroup.map_mono hle) hm)).1
+
 /-- Missing a contracting direction gives a proper algebraic obstruction. -/
 theorem exists_algebraic_obstruction [ConnectedSpace P] (hc : IsClosed (P : Set G))
     (hn : s ∈ Subgroup.normalizer (P : Set G))
@@ -65,15 +78,7 @@ theorem exists_algebraic_obstruction [ConnectedSpace P] (hc : IsClosed (P : Set 
       atTop (𝓝 0) → x ∈ restrictedSpace C P) :
     ∃ S : Set G, AlgebraicSet (matrixCoordinates ρ) S ∧ S ≠ univ ∧
       {g : G | (ρ g).val ∈ nonpositive C.inverse} * (restrictedGroup C P : Set G) ⊆ S := by
-  refine ⟨coreTests C P, algebraicSet_coreTests C P, ?_, subset_coreTests C hn⟩
-  intro he
-  have ht := contracting_inter_coreTests C hρ hn
-  rw [he, inter_univ] at ht
-  have hle : contractingSubgroup s ≤ restrictedGroup C P := ht.le
-  apply hneg
-  intro x hx hv
-  have hm := (mem_lie_contractingSubgroup C hρ).mpr ⟨hx, hv⟩
-  exact ((mem_lie_restrictedGroup C hρ hc x).mp
-    (Subgroup.linearLieSubalgebra_mono (Subgroup.map_mono hle) hm)).1
+  exact ⟨coreTests C P, algebraicSet_coreTests C P, fun h ↦
+    hneg (negative_le_of_coreTests_eq_univ C hρ hc hn h), subset_coreTests C hn⟩
 
 end Ratner.Opposite
