@@ -148,7 +148,11 @@ public import Math.Dynamics.Ergodic.TimeAverageLimit
 public import Math.Dynamics.Ergodic.TimeScale
 public import Math.Dynamics.Ergodic.TrivialOrTransitive
 public import Math.Horocycle
+public import Math.LinearAlgebra.RationalCurves
+public import Math.LinearAlgebra.RationalCurves.Hull
+public import Math.LinearAlgebra.RationalCurves.Interior
 public import Math.LinearAlgebra.RationalCurves.Irreducible
+public import Math.LinearAlgebra.RationalCurves.Semialgebraic
 public import Math.LinearAlgebra.Unipotent.Adjoint
 public import Math.LinearAlgebra.Unipotent.AlgebraicSet
 public import Math.LinearAlgebra.Unipotent.Algebraicity
