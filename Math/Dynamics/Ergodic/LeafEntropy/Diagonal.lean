@@ -2,6 +2,7 @@ module
 
 public import Math.Dynamics.Ergodic.LeafEntropy.Split
 public import Math.Dynamics.Ergodic.LeafEntropy.SplitDetBase
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Positive diagonal actions on a real vector space
@@ -89,11 +90,12 @@ private theorem project_weight (hd : ∀ x ∈ D, F x ∈ D) {x : V} (hx : x ∈
       · rw [h, sub_self, mul_zero]
       · rw [hz i h hn, mul_zero, mul_zero, sub_self, mul_zero]
 
-/-- Complementary sets of weights split every invariant subspace. -/
-theorem sup_parts (hd : ∀ x ∈ D, F x ∈ D) {p q : ℝ → Prop} (h : ∀ r, p r ∨ q r) :
-    C.part D p ⊔ C.part D q = D := by
+/-- To prove that a subspace contains an invariant subspace, it is sufficient
+to check this on vectors of a single weight. -/
+theorem le_of_weight_vectors (hd : ∀ x ∈ D, F x ∈ D) {U : Submodule ℝ V}
+    (h : ∀ r : ℝ, ∀ x ∈ D, (∀ i, C.scale i ≠ r → C.e x i = 0) → x ∈ U) :
+    D ≤ U := by
   classical
-  refine le_antisymm (sup_le (fun _ hx ↦ hx.1) (fun _ hx ↦ hx.1)) ?_
   intro x hx
   let T := Finset.univ.image C.scale
   have hm (i : ι) : C.scale i ∈ T := Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩
@@ -107,11 +109,17 @@ theorem sup_parts (hd : ∀ x ∈ D, F x ∈ D) {p q : ℝ → Prop} (h : ∀ r,
     · exact fun r _ hr ↦ hz r i (hm i) (Ne.symm hr)
   rw [hs]
   refine Submodule.sum_mem _ fun r _ ↦ ?_
+  exact h r _ (hf r) (fun i ↦ hz r i (hm i))
+
+/-- Complementary sets of weights split every invariant subspace. -/
+theorem sup_parts (hd : ∀ x ∈ D, F x ∈ D) {p q : ℝ → Prop} (h : ∀ r, p r ∨ q r) :
+    C.part D p ⊔ C.part D q = D := by
+  refine le_antisymm (sup_le (fun _ hx ↦ hx.1) (fun _ hx ↦ hx.1)) ?_
+  apply C.le_of_weight_vectors hd
+  intro r x hx hz
   rcases h r with hp | hq
-  · exact Submodule.mem_sup_left ⟨hf r, fun i hi ↦
-      hz r i (hm i) (fun h' ↦ hi (h'.symm ▸ hp))⟩
-  · exact Submodule.mem_sup_right ⟨hf r, fun i hi ↦
-      hz r i (hm i) (fun h' ↦ hi (h'.symm ▸ hq))⟩
+  · exact Submodule.mem_sup_left ⟨hx, fun i hi ↦ hz i (fun h' ↦ hi (h'.symm ▸ hp))⟩
+  · exact Submodule.mem_sup_right ⟨hx, fun i hi ↦ hz i (fun h' ↦ hi (h'.symm ▸ hq))⟩
 
 private theorem det_eq_mul_of_parts [FiniteDimensional ℝ V] (hd : ∀ x ∈ D, F x ∈ D)
     (p q : ℝ → Prop) (hi : ∀ r, p r → ¬q r) (hs : ∀ r, p r ∨ q r) :
@@ -147,6 +155,40 @@ theorem det_eq_mul [FiniteDimensional ℝ V] (hd : ∀ x ∈ D, F x ∈ D) :
   rw [C.det_eq_mul_of_parts hd (· < 1) (1 ≤ ·) (fun _ h ↦ h.not_ge) (fun _ ↦ lt_or_ge _ _),
     C.det_eq_mul_of_parts hw (· ≤ 1) (1 < ·) (fun _ h ↦ h.not_gt) (fun _ ↦ le_or_gt _ _),
     hf, map_one, one_mul, det_restrict_congr _ (C.part_invariant hd (1 < ·)) he]
+
+include C in
+/-- On every invariant subspace the determinant is nonnegative. Use the
+diagonal square root, which preserves the same subspace. -/
+theorem det_nonneg (hd : ∀ x ∈ D, F x ∈ D) :
+    0 ≤ LinearMap.det (F.restrict hd) := by
+  let f : Module.End ℝ V := C.e.symm.toLinearEquiv.toLinearMap.comp
+    (LinearMap.pi fun i ↦ Real.sqrt (C.scale i) •
+      (LinearMap.proj i).comp C.e.toLinearEquiv.toLinearMap)
+  have hf (x : V) (i : ι) : C.e (f x) i = Real.sqrt (C.scale i) * C.e x i := by
+    simp [f]
+  have hm : D ≤ D.comap f := by
+    apply C.le_of_weight_vectors hd
+    intro r x hx hz
+    have he : f x = Real.sqrt r • x := by
+      apply C.e.injective
+      ext i
+      rw [hf, map_smul, Pi.smul_apply, smul_eq_mul]
+      by_cases hi : C.scale i = r
+      · rw [hi]
+      · rw [hz i hi, mul_zero, mul_zero]
+    rw [Submodule.mem_comap, he]
+    exact D.smul_mem _ hx
+  have h : ∀ x ∈ D, f x ∈ D := fun _ hx ↦ hm hx
+  have he : F.restrict hd = f.restrict h * f.restrict h := by
+    apply LinearMap.ext
+    intro x
+    apply Subtype.ext
+    apply C.e.injective
+    ext i
+    change C.e (F (x : V)) i = C.e (f (f x)) i
+    rw [C.diagonal, hf, hf, ← mul_assoc, Real.mul_self_sqrt (C.positive i).le]
+  rw [he, map_mul]
+  exact mul_self_nonneg _
 
 end DiagonalAction
 
