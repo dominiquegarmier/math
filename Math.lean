@@ -4,6 +4,7 @@ public import Math.Algebra.AlgebraicSet
 public import Math.Analysis.Polynomial.Recurrence
 public import Math.Analysis.Polynomial.Separated
 public import Math.Dynamics.Ergodic.Action.ChangeGroup
+public import Math.Dynamics.Ergodic.Action.ComponentDomain
 public import Math.Dynamics.Ergodic.Action.ComponentOrbit
 public import Math.Dynamics.Ergodic.Action.ComponentUniqueness
 public import Math.Dynamics.Ergodic.Action.ConnectedOrbit
@@ -133,6 +134,7 @@ public import Math.LinearAlgebra.Unipotent.Separation.Determinant
 public import Math.LinearAlgebra.Unipotent.Separation.FiniteEquations
 public import Math.LinearAlgebra.Unipotent.Separation.Interpolation
 public import Math.LinearAlgebra.Unipotent.Separation.Translations
+public import Math.MeasureTheory.Lusin
 public import Math.MeasureTheory.Nondivergence.Bisection
 public import Math.MeasureTheory.Nondivergence.Box
 public import Math.MeasureTheory.Nondivergence.Central
