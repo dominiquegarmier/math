@@ -16,7 +16,10 @@ public import Math.Dynamics.Ergodic.Action.Recurrence
 public import Math.Dynamics.Ergodic.Action.ThickPart
 public import Math.Dynamics.Ergodic.Action.Transitive
 public import Math.Dynamics.Ergodic.Action.Translate
+public import Math.Dynamics.Ergodic.AlgebraicSupport.LeftInvariant
+public import Math.Dynamics.Ergodic.AlgebraicSupport.Minimal
 public import Math.Dynamics.Ergodic.AlgebraicSupport.Recurrence
+public import Math.Dynamics.Ergodic.AlgebraicSupport.RightInvariant
 public import Math.Dynamics.Ergodic.FlowAverage
 public import Math.Dynamics.Ergodic.GeneratedByFlows
 public import Math.Dynamics.Ergodic.GenericPoint
