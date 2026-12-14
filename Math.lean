@@ -143,7 +143,11 @@ public import Math.Dynamics.Ergodic.Shearing.Exit
 public import Math.Dynamics.Ergodic.Shearing.Fibers
 public import Math.Dynamics.Ergodic.Shearing.Interpolation
 public import Math.Dynamics.Ergodic.Shearing.Lift
+public import Math.Dynamics.Ergodic.Shearing.Normalizer
+public import Math.Dynamics.Ergodic.Shearing.PolynomialLimit
+public import Math.Dynamics.Ergodic.Shearing.Symmetries
 public import Math.Dynamics.Ergodic.Shearing.UniformReturns
+public import Math.Dynamics.Ergodic.Shearing.WordBall
 public import Math.Dynamics.Ergodic.TimeAverageLimit
 public import Math.Dynamics.Ergodic.TimeScale
 public import Math.Dynamics.Ergodic.TrivialOrTransitive

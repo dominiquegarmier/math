@@ -62,7 +62,8 @@ private theorem tendsto_interpolate {f : ℕ → Fin (d + 1) → J → ℝ} {g :
 variable [Finite J] {K : Set (J → ℝ)}
 
 /-- Convergence at moving arguments from compactness of the samples. -/
-theorem exists_tendsto_subseq {P : ℕ → ℝ → J → ℝ} (hp : ∀ i, IsPolynomialPath d (P i))
+theorem exists_tendsto_subseq {P : ℕ → ℝ → J → ℝ}
+    (hp : ∀ᶠ i in atTop, IsPolynomialPath d (P i))
     (hk : IsCompact K) (hs : ∀ᶠ i in atTop, ∀ j : ℕ, j ≤ d → P i j ∈ K) :
     ∃ (φ : ℕ → ℕ) (Q : ℝ → J → ℝ), StrictMono φ ∧ IsPolynomialPath d Q ∧
       ∀ {t : ℕ → ℝ} {u : ℝ}, Tendsto t atTop (𝓝 u) →
@@ -76,8 +77,8 @@ theorem exists_tendsto_subseq {P : ℕ → ℝ → J → ℝ} (hp : ∀ i, IsPol
     fun j ↦ ⟨_, interpolate_degree g j, fun _ ↦ rfl⟩, ?_⟩
   intro t u ht
   refine tendsto_pi_nhds.mpr fun j ↦ ?_
-  exact (tendsto_interpolate hg ht j).congr
-    (fun i ↦ eval_interpolate (hp (φ i)) j _)
+  exact (tendsto_interpolate hg ht j).congr'
+    ((hφ.tendsto_atTop.eventually hp).mono fun _ hi ↦ eval_interpolate hi j _)
 
 omit [Finite J] in
 /-- Rescaling time does not increase the degree. -/
@@ -99,7 +100,7 @@ theorem exists_inv_scale (d : ℕ) (hk : IsCompact K) {ε : ℝ} (hε : 0 < ε) 
       (∀ j : ℕ, j ≤ d → P j ∈ K) → dist (P (N : ℝ)⁻¹) (P 0) < ε := by
   by_contra! h
   choose P hp hK he using fun i ↦ h (i + 1) (Nat.succ_pos i)
-  obtain ⟨φ, Q, hφ, -, ht⟩ := exists_tendsto_subseq hp hk (.of_forall hK)
+  obtain ⟨φ, Q, hφ, -, ht⟩ := exists_tendsto_subseq (.of_forall hp) hk (.of_forall hK)
   have h0 : Tendsto (fun i ↦ ((φ i + 1 : ℕ) : ℝ)⁻¹) atTop (𝓝 0) := by
     simpa [one_div, Function.comp_def] using
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp hφ.tendsto_atTop
