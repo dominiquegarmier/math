@@ -135,6 +135,7 @@ public import Math.Dynamics.Ergodic.Linearization.BoundedSweep
 public import Math.Dynamics.Ergodic.Linearization.ChartComparison
 public import Math.Dynamics.Ergodic.Linearization.ChartVisits
 public import Math.Dynamics.Ergodic.Linearization.Components
+public import Math.Dynamics.Ergodic.Linearization.Consequences
 public import Math.Dynamics.Ergodic.Linearization.Coordinates
 public import Math.Dynamics.Ergodic.Linearization.Countable
 public import Math.Dynamics.Ergodic.Linearization.DenseLifts
@@ -387,6 +388,7 @@ public import Math.MeasureTheory.Nondivergence.Projection
 public import Math.MeasureTheory.Nondivergence.Representatives
 public import Math.MeasureTheory.Polynomial.Family
 public import Math.MeasureTheory.Polynomial.Sublevel
+public import Math.Ratner
 public import Math.Topology.Algebra.Group.DiscreteStabilizer
 public import Math.Topology.Algebra.Group.LinearComponents
 public import Math.Topology.Algebra.Group.SmallElements
