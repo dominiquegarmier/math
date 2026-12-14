@@ -107,6 +107,27 @@ private theorem exists_tendsto_average_indicator {A : Set X} (hA : MeasurableSet
   rw [← he]
   exact hx.congr h
 
+/-- A single conull set identifies the value of an invariant test for every
+invariant probability carried by that set on which the test is constant.
+This also applies to probabilities singular with respect to the original one. -/
+theorem exists_conull_indicator_test {A : Set X} (hA : MeasurableSet A) :
+    ∃ (z : X → ℝ) (Q : Set X), Measurable[aeSMulInvariants G μ] z ∧ (∀ᵐ x ∂μ, x ∈ Q) ∧
+      ∀ ν : Measure X, IsProbabilityMeasure ν → SMulInvariantMeasure G X ν →
+        (∀ᵐ x ∂ν, x ∈ Q) → ∀ a, (∀ᵐ x ∂ν, z x = a) → ν.real A = a := by
+  obtain ⟨z, v, f, hz, hf, ht⟩ := exists_tendsto_average_indicator (μ := μ) (G := G) hA
+  refine ⟨z, {x | Tendsto (fun n ↦ f n x) atTop (𝓝 (z x))}, hz, ht, ?_⟩
+  intro ν _ _ hν a ha
+  have hlim : ∀ᵐ y ∂ν, Tendsto (fun n ↦ f n y) atTop (𝓝 a) := by
+    filter_upwards [hν, ha] with y hy he
+    rw [← he]
+    exact hy
+  have h := tendsto_integral_of_dominated_convergence (F := f) (f := fun _ ↦ a)
+    (fun _ ↦ 1) (fun n ↦ (hf n).2.1.aestronglyMeasurable) (integrable_const _)
+    (fun n ↦ .of_forall (hf n).2.2.1) hlim
+  simp only [integral_const, probReal_univ, one_smul] at h
+  exact tendsto_nhds_unique (h.congr (fun n ↦ (hf n).2.2.2 ν inferInstance inferInstance))
+    tendsto_const_nhds |>.symm
+
 variable [StandardBorelSpace X]
 
 private theorem ae_component_eq_of_absolutelyContinuous
@@ -114,22 +135,13 @@ private theorem ae_component_eq_of_absolutelyContinuous
     {A : Set X} (hA : MeasurableSet A) :
     ∀ᵐ x ∂μ, ∀ ν : Measure X, IsProbabilityMeasure ν → SMulInvariantMeasure G X ν →
       ν ≪ actionComponentKernel G μ x → ν.real A = (actionComponentKernel G μ x).real A := by
-  obtain ⟨z, v, f, hz, hf, ht⟩ := exists_tendsto_average_indicator (μ := μ) (G := G) hA
+  obtain ⟨z, Q, hz, hQ, htest⟩ := exists_conull_indicator_test (μ := μ) (G := G) hA
   have hle := aeSMulInvariants_le (M := G) (μ := μ)
-  filter_upwards [Probability.ae_ae_condExpKernel hle ht,
+  filter_upwards [Probability.ae_ae_condExpKernel hle hQ,
     Probability.ae_ae_eq_condExpKernel_of_measurable (μ := μ) hle hz, hinv] with x hx he hi
-  -- On a component the limit is constant. Absolute continuity preserves this limit.
   have aux (ν : Measure X) [IsProbabilityMeasure ν] [SMulInvariantMeasure G X ν]
-      (hν : ν ≪ actionComponentKernel G μ x) : ν.real A = z x := by
-    have hlim : ∀ᵐ y ∂ν, Tendsto (fun n ↦ f n y) atTop (𝓝 (z x)) := by
-      filter_upwards [hν.ae_le hx, hν.ae_le he] with y hy h
-      rwa [← h]
-    have h := tendsto_integral_of_dominated_convergence (F := f) (f := fun _ ↦ z x)
-      (fun _ ↦ 1) (fun n ↦ (hf n).2.1.aestronglyMeasurable) (integrable_const _)
-      (fun n ↦ .of_forall (hf n).2.2.1) hlim
-    simp only [integral_const, probReal_univ, one_smul] at h
-    exact tendsto_nhds_unique (h.congr (fun n ↦ (hf n).2.2.2 ν inferInstance inferInstance))
-      tendsto_const_nhds |>.symm
+      (hν : ν ≪ actionComponentKernel G μ x) : ν.real A = z x :=
+    htest _ inferInstance inferInstance (hν.ae_le hx) _ (hν.ae_le he)
   intro ν _ _ hν
   exact (aux ν hν).trans (aux _ .rfl).symm
 
@@ -203,6 +215,5 @@ theorem ae_ergodicSMul_actionComponentKernel_of_continuousSMul :
     ∀ᵐ x ∂μ, ErgodicSMul G X (actionComponentKernel G μ x) :=
   ae_ergodicSMul_actionComponentKernel_of_ae_smulInvariantMeasure
     (ae_smulInvariantMeasure_actionComponentKernel_of_le le_rfl)
-
 
 end TauCeti
