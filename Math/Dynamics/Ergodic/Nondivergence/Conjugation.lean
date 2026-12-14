@@ -37,7 +37,9 @@ theorem conjLinear_displacement (ρ : G →* Matrix.GeneralLinearGroup ι ℝ) (
   rw [map_mul, map_mul, map_inv, conjLinear_apply, mul_sub, sub_mul, mul_one, Units.val_inv]
   rfl
 
-private theorem exists_small_conjugates {C : Set G} (hC : IsCompact C)
+/-- For a compact family of conjugating elements, one neighborhood of the
+identity maps into the given neighborhood under all conjugations. -/
+theorem exists_small_conjugates {C : Set G} (hC : IsCompact C)
     {V : Set G} (ho : IsOpen V) (h1 : 1 ∈ V) : ∃ U : Set G, IsOpen U ∧ 1 ∈ U ∧
       ∀ g ∈ C, ∀ h ∈ U, g⁻¹ * h * g ∈ V := by
   let f (p : G × G) : G := p.1⁻¹ * p.2 * p.1

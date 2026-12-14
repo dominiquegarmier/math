@@ -93,7 +93,9 @@ public import Math.Dynamics.Ergodic.Nondivergence.DaniMargulis
 public import Math.Dynamics.Ergodic.Nondivergence.Exponential
 public import Math.Dynamics.Ergodic.Nondivergence.Logarithms
 public import Math.Dynamics.Ergodic.Nondivergence.Mahler
+public import Math.Dynamics.Ergodic.Nondivergence.PolynomialConjugation
 public import Math.Dynamics.Ergodic.Nondivergence.SmallLog
+public import Math.Dynamics.Ergodic.Nondivergence.Uniform
 public import Math.Dynamics.Ergodic.Nondivergence.Unimodular
 public import Math.Dynamics.Ergodic.Normal.ClosedOrbit
 public import Math.Dynamics.Ergodic.Normal.Coset
