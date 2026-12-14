@@ -1,17 +1,22 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
+public import Math.Algebra.AlgebraicSet
+public import Math.Analysis.Polynomial.Recurrence
 public import Math.Analysis.Polynomial.Separated
 public import Math.Dynamics.Ergodic.Action.ChangeGroup
 public import Math.Dynamics.Ergodic.Action.ComponentOrbit
 public import Math.Dynamics.Ergodic.Action.ComponentUniqueness
+public import Math.Dynamics.Ergodic.Action.ConnectedOrbit
 public import Math.Dynamics.Ergodic.Action.Contraction
 public import Math.Dynamics.Ergodic.Action.Decomposition
+public import Math.Dynamics.Ergodic.Action.LocalLift
 public import Math.Dynamics.Ergodic.Action.Mautner
 public import Math.Dynamics.Ergodic.Action.OrbitChart
 public import Math.Dynamics.Ergodic.Action.Recurrence
 public import Math.Dynamics.Ergodic.Action.ThickPart
 public import Math.Dynamics.Ergodic.Action.Transitive
 public import Math.Dynamics.Ergodic.Action.Translate
+public import Math.Dynamics.Ergodic.AlgebraicSupport.Recurrence
 public import Math.Dynamics.Ergodic.FlowAverage
 public import Math.Dynamics.Ergodic.GeneratedByFlows
 public import Math.Dynamics.Ergodic.GenericPoint
@@ -48,6 +53,8 @@ public import Math.Dynamics.Ergodic.TimeAverageLimit
 public import Math.Dynamics.Ergodic.TimeScale
 public import Math.Dynamics.Ergodic.TrivialOrTransitive
 public import Math.Horocycle
+public import Math.LinearAlgebra.Unipotent.Adjoint
+public import Math.LinearAlgebra.Unipotent.AlgebraicSet
 public import Math.LinearAlgebra.Unipotent.EscapingRoot
 public import Math.LinearAlgebra.Unipotent.Matrix
 public import Math.LinearAlgebra.Unipotent.Polynomial
@@ -58,5 +65,6 @@ public import Math.MeasureTheory.Nondivergence.Polynomial
 public import Math.MeasureTheory.Polynomial.Family
 public import Math.MeasureTheory.Polynomial.Sublevel
 public import Math.Topology.Algebra.Group.DiscreteStabilizer
+public import Math.Topology.Algebra.Group.LinearComponents
 public import Math.Topology.Algebra.Group.SmallElements
 public import Math.Topology.Algebra.Group.Unipotent
