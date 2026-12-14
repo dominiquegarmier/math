@@ -115,6 +115,12 @@ public import Math.LinearAlgebra.Unipotent.EscapingRoot
 public import Math.LinearAlgebra.Unipotent.Matrix
 public import Math.LinearAlgebra.Unipotent.Polynomial
 public import Math.LinearAlgebra.Unipotent.Proper
+public import Math.LinearAlgebra.Unipotent.Separation
+public import Math.LinearAlgebra.Unipotent.Separation.Character
+public import Math.LinearAlgebra.Unipotent.Separation.Determinant
+public import Math.LinearAlgebra.Unipotent.Separation.FiniteEquations
+public import Math.LinearAlgebra.Unipotent.Separation.Interpolation
+public import Math.LinearAlgebra.Unipotent.Separation.Translations
 public import Math.MeasureTheory.Nondivergence.Bisection
 public import Math.MeasureTheory.Nondivergence.Box
 public import Math.MeasureTheory.Nondivergence.Discrete
