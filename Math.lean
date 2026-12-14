@@ -1,6 +1,7 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
 public import Math.Algebra.AlgebraicSet
+public import Math.Analysis.Polynomial.Compactness
 public import Math.Analysis.Polynomial.Recurrence
 public import Math.Analysis.Polynomial.Separated
 public import Math.Dynamics.Ergodic.Action.ChangeGroup
@@ -156,6 +157,7 @@ public import Math.LinearAlgebra.Unipotent.Growth.PathPolynomial
 public import Math.LinearAlgebra.Unipotent.Growth.WordPower
 public import Math.LinearAlgebra.Unipotent.Growth.Words
 public import Math.LinearAlgebra.Unipotent.Matrix
+public import Math.LinearAlgebra.Unipotent.Normalizer
 public import Math.LinearAlgebra.Unipotent.Polynomial
 public import Math.LinearAlgebra.Unipotent.Proper
 public import Math.LinearAlgebra.Unipotent.Separation
@@ -164,6 +166,7 @@ public import Math.LinearAlgebra.Unipotent.Separation.Determinant
 public import Math.LinearAlgebra.Unipotent.Separation.FiniteEquations
 public import Math.LinearAlgebra.Unipotent.Separation.Interpolation
 public import Math.LinearAlgebra.Unipotent.Separation.Translations
+public import Math.LinearAlgebra.Unipotent.WordPaths
 public import Math.MeasureTheory.Doubling.Covering
 public import Math.MeasureTheory.Doubling.Maximal
 public import Math.MeasureTheory.Doubling.Pairs
