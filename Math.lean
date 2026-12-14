@@ -97,6 +97,8 @@ public import Math.Dynamics.Ergodic.Normal.Coset
 public import Math.Dynamics.Ergodic.Normal.DenseOrbit
 public import Math.Dynamics.Ergodic.Normal.Finite
 public import Math.Dynamics.Ergodic.Normal.Lift
+public import Math.Dynamics.Ergodic.Normal.Normalizer
+public import Math.Dynamics.Ergodic.Normal.Orbit
 public import Math.Dynamics.Ergodic.Normal.OrbitSection
 public import Math.Dynamics.Ergodic.Normal.Relative
 public import Math.Dynamics.Ergodic.Normal.RightScale
