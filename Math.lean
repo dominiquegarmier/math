@@ -300,6 +300,9 @@ public import Math.LinearAlgebra.Unipotent.Maximal
 public import Math.LinearAlgebra.Unipotent.Maximal.Normalizer
 public import Math.LinearAlgebra.Unipotent.Maximal.Path
 public import Math.LinearAlgebra.Unipotent.Maximal.Rank
+public import Math.LinearAlgebra.Unipotent.Maximum
+public import Math.LinearAlgebra.Unipotent.Maximum.ConjugateLimit
+public import Math.LinearAlgebra.Unipotent.Maximum.Selection
 public import Math.LinearAlgebra.Unipotent.Normalizer
 public import Math.LinearAlgebra.Unipotent.Polynomial
 public import Math.LinearAlgebra.Unipotent.Proper
