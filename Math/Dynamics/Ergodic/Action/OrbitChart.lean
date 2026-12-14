@@ -32,7 +32,9 @@ variable {G X : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {U W : Set G}
 
 omit [m.IsInvInvariant] [SMulInvariantMeasure G X μ] in
-private theorem lintegral_chart_inter (x : X) (hU : IsOpen U) (hW : IsOpen W)
+/-- Integrating chart overlaps against right Haar measure gives the product
+of the two volumes. Only the chart on the domain must be injective. -/
+theorem lintegral_chart_inter (x : X) (hU : IsOpen U) (hW : IsOpen W)
     (hi : InjOn (fun g : G ↦ g • x) U) :
     (∫⁻ g, μ ((fun h : G ↦ h • x) '' (U ∩ (g * ·) ⁻¹' W)) ∂m) =
       m W * μ ((fun h : G ↦ h • x) '' U) := by
