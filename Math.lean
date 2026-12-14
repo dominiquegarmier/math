@@ -20,8 +20,10 @@ public import Math.Dynamics.Ergodic.Horocycle.Geodesic
 public import Math.Dynamics.Ergodic.Horocycle.MeasureClassification
 public import Math.Dynamics.Ergodic.Horocycle.Quotient
 public import Math.Dynamics.Ergodic.Horocycle.Shearing
+public import Math.Dynamics.Ergodic.Horocycle.SmallElements
 public import Math.Dynamics.Ergodic.Horocycle.TransverseReturns
 public import Math.Dynamics.Ergodic.IdentifyMeasure
 public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Horocycle
+public import Math.Topology.Algebra.Group.SmallElements
