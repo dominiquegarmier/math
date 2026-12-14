@@ -25,11 +25,10 @@ run the linters, and check the axioms.
 The goal is to prove the [three Ratner theorems in Tau Ceti’s roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/abc5578b5a5fa422afb54201754d0e85d95a3e0d/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/Suggested.lean#L178-L237).
 All three remain open here in full generality.
 
-Lean proves [all three theorems for real SL₂](Math/Dynamics/Ergodic/Horocycle/TraceTwo.lean)
-when the generating flows have trace two. This includes every unipotent flow
-in the standard representation. On a finite volume quotient, each nonperiodic
-horocycle is dense and equidistributes for the ambient probability.
-See the [upper flow statements](Math/Dynamics/Ergodic/Horocycle/Quotient.lean).
+Lean proves [all three theorems for real SL₂](Math/Dynamics/Ergodic/Horocycle/Ratner.lean)
+for any faithful closed matrix representation and any discrete subgroup of
+finite covolume. Each nonperiodic horocycle is dense and equidistributes
+for the ambient probability.
 
 The proof uses [shearing](Math/Dynamics/Ergodic/Horocycle/Shearing.lean) as in
 [Margulis and Tomanov (1994)](https://doi.org/10.1007/BF01231565).

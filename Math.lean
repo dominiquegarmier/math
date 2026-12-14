@@ -23,13 +23,16 @@ public import Math.Dynamics.Ergodic.Horocycle.ChangeOfTime
 public import Math.Dynamics.Ergodic.Horocycle.Conjugation
 public import Math.Dynamics.Ergodic.Horocycle.DiagonalInvariance
 public import Math.Dynamics.Ergodic.Horocycle.Equidistribution
+public import Math.Dynamics.Ergodic.Horocycle.Faithful
 public import Math.Dynamics.Ergodic.Horocycle.Generated
 public import Math.Dynamics.Ergodic.Horocycle.Geodesic
+public import Math.Dynamics.Ergodic.Horocycle.Hyperbolic
 public import Math.Dynamics.Ergodic.Horocycle.MeasureClassification
 public import Math.Dynamics.Ergodic.Horocycle.Nondivergence
 public import Math.Dynamics.Ergodic.Horocycle.NormalForm
 public import Math.Dynamics.Ergodic.Horocycle.PeriodicAvoidance
 public import Math.Dynamics.Ergodic.Horocycle.Quotient
+public import Math.Dynamics.Ergodic.Horocycle.Ratner
 public import Math.Dynamics.Ergodic.Horocycle.Shearing
 public import Math.Dynamics.Ergodic.Horocycle.SmallElements
 public import Math.Dynamics.Ergodic.Horocycle.TraceTwo
@@ -45,3 +48,4 @@ public import Math.MeasureTheory.Polynomial.Family
 public import Math.MeasureTheory.Polynomial.Sublevel
 public import Math.Topology.Algebra.Group.DiscreteStabilizer
 public import Math.Topology.Algebra.Group.SmallElements
+public import Math.Topology.Algebra.Group.Unipotent
