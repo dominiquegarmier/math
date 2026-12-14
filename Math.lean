@@ -4,7 +4,9 @@ public import Math.Dynamics.Ergodic.Action.ComponentOrbit
 public import Math.Dynamics.Ergodic.Action.Contraction
 public import Math.Dynamics.Ergodic.Action.Decomposition
 public import Math.Dynamics.Ergodic.Action.Mautner
+public import Math.Dynamics.Ergodic.Action.OrbitChart
 public import Math.Dynamics.Ergodic.Action.Recurrence
+public import Math.Dynamics.Ergodic.Action.ThickPart
 public import Math.Dynamics.Ergodic.Action.Transitive
 public import Math.Dynamics.Ergodic.Action.Translate
 public import Math.Dynamics.Ergodic.FlowAverage
