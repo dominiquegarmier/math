@@ -248,6 +248,10 @@ public import Math.LinearAlgebra.Unipotent.Growth.PathPolynomial
 public import Math.LinearAlgebra.Unipotent.Growth.WordPower
 public import Math.LinearAlgebra.Unipotent.Growth.Words
 public import Math.LinearAlgebra.Unipotent.Matrix
+public import Math.LinearAlgebra.Unipotent.Maximal
+public import Math.LinearAlgebra.Unipotent.Maximal.Normalizer
+public import Math.LinearAlgebra.Unipotent.Maximal.Path
+public import Math.LinearAlgebra.Unipotent.Maximal.Rank
 public import Math.LinearAlgebra.Unipotent.Normalizer
 public import Math.LinearAlgebra.Unipotent.Polynomial
 public import Math.LinearAlgebra.Unipotent.Proper
