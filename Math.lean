@@ -76,13 +76,16 @@ public import Math.Dynamics.Ergodic.LeafEntropy.Information
 public import Math.Dynamics.Ergodic.LeafEntropy.Invariance
 public import Math.Dynamics.Ergodic.LeafEntropy.LabelDisintegration
 public import Math.Dynamics.Ergodic.LeafEntropy.Leaf
+public import Math.Dynamics.Ergodic.LeafEntropy.MeshLabel
 public import Math.Dynamics.Ergodic.LeafEntropy.MeshShift
 public import Math.Dynamics.Ergodic.LeafEntropy.Modulus
 public import Math.Dynamics.Ergodic.LeafEntropy.Monotonicity
+public import Math.Dynamics.Ergodic.LeafEntropy.Observation
 public import Math.Dynamics.Ergodic.LeafEntropy.OrbitLabel
 public import Math.Dynamics.Ergodic.LeafEntropy.RelativeProduct
 public import Math.Dynamics.Ergodic.LeafEntropy.Restriction
 public import Math.Dynamics.Ergodic.LeafEntropy.ReturnDepth
+public import Math.Dynamics.Ergodic.LeafEntropy.StableGrid
 public import Math.Dynamics.Ergodic.LeafEntropy.Stationary
 public import Math.Dynamics.Ergodic.LeafEntropy.Subordinate
 public import Math.Dynamics.Ergodic.LeafEntropy.Support

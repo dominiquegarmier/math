@@ -48,23 +48,27 @@ variable [SecondCountableTopology X] [OpensMeasurableSpace X] [StandardBorelSpac
 /-- The law conditioned on an invariant orbit label is a point mass. -/
 theorem ExpandingAction.ae_eq_conditional_of_orbit (ha : Measurable a)
     (hi : ∀ x y, a (A.T.symm y) = a (A.T.symm x) ↔ a y = a x)
-    (ho : ∀ᵐ x ∂μ, atom a x ⊆ orbit V x) :
+    {u : Set X} (hu : ∀ᵐ x ∂μ, x ∈ u)
+    (ho : ∀ x ∈ u, ∀ y ∈ u, a y = a x → y ∈ orbit V x) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂conditionalMeasure μ a x, x = y := by
   have hp := measurePreserving_relativeProduct A.preserving_symm ha hi
   have hr := Measure.ae_ae_of_ae_compProd hp.conservative.ae_frequently_mem_of_mem_nhds
-  filter_upwards [hr, ho, ae_mem_atom ha μ] with x hx hox hm
-  filter_upwards [hx, hm] with y hy hym using A.eq_of_recurrent_pair hy (hox hym)
+  filter_upwards [hr, hu, ae_conditionalMeasure ha hu, ae_mem_atom ha μ] with x hx hux hy hm
+  filter_upwards [hx, hy, hm] with y hret huy hym using
+    A.eq_of_recurrent_pair hret (ho x hux y huy hym)
 
 /-- Every measurable set is a union of label atoms up to a null set. -/
 theorem ExpandingAction.generating_of_orbit (ha : Measurable a)
     (hi : ∀ x y, a (A.T.symm y) = a (A.T.symm x) ↔ a y = a x)
-    (ho : ∀ᵐ x ∂μ, atom a x ⊆ orbit V x) (s : Set X) (hs : MeasurableSet s) :
+    {u : Set X} (hu : ∀ᵐ x ∂μ, x ∈ u)
+    (ho : ∀ x ∈ u, ∀ y ∈ u, a y = a x → y ∈ orbit V x)
+    (s : Set X) (hs : MeasurableSet s) :
     ∃ t : Set X, MeasurableSet[mY.comap a] t ∧ s =ᵐ[μ] t := by
-  let u := {z | condDistrib id a μ z s = 1}
-  have hu : MeasurableSet u := measurableSet_eq_fun
+  let zset := {z | condDistrib id a μ z s = 1}
+  have hzset : MeasurableSet zset := measurableSet_eq_fun
     ((condDistrib id a μ).measurable_coe hs) measurable_const
-  refine ⟨a ⁻¹' u, ⟨u, hu, rfl⟩, ?_⟩
-  filter_upwards [A.ae_eq_conditional_of_orbit ha hi ho] with x hx
+  refine ⟨a ⁻¹' zset, ⟨zset, hzset, rfl⟩, ?_⟩
+  filter_upwards [A.ae_eq_conditional_of_orbit ha hi hu ho] with x hx
   change x ∈ s ↔ conditionalMeasure μ a x s = 1
   rw [← prob_compl_eq_zero_iff hs]
   refine Iff.trans (b := ∀ᵐ y ∂conditionalMeasure μ a x, y ∈ s) ?_ ae_iff

@@ -33,6 +33,33 @@ variable {X V W Y : Type*} [MeasurableSpace X] [CountablyGenerated X]
   (m : Measure V) [m.IsHaarMeasure] [m.IsMulRightInvariant]
   (η : SubordinatePartition μ W Y)
 
+include m in
+/-- Cut measurable atoms down to single orbits when the corresponding
+group subsets are bounded and contain identity neighborhoods. -/
+theorem exists_subordinate_orbitLabel {a : X → Y} (ha : Measurable a)
+    (hb : ∀ᵐ x ∂μ, ∃ K : Set V, IsCompact K ∧ leafSet V a x ⊆ K)
+    (hopen : ∀ᵐ x ∂μ, leafSet V a x ∈ 𝓝 1) :
+    ∃ ξ : SubordinatePartition μ V (Y × (Finset ℕ → ℝ≥0∞)),
+      ∀ᵐ x ∂μ, atom ξ.label x = atom a x ∩ orbit V x := by
+  have heq : ∀ᵐ x ∂μ, atom (orbitLabel m a) x = atom a x ∩ orbit V x := by
+    filter_upwards [hb, hopen] with x h hx
+    obtain ⟨K, hk, hsub⟩ := h
+    exact atom_orbitLabel m (m.measure_pos_of_mem_nhds hx).ne'
+      ((measure_mono hsub).trans_lt hk.measure_lt_top).ne
+  refine ⟨⟨orbitLabel m a, measurable_orbitLabel m ha, ?_, ?_⟩, heq⟩
+  · filter_upwards [hb, heq] with x h hx
+    obtain ⟨K, hk, hsub⟩ := h
+    refine ⟨K, hk, ?_⟩
+    rw [hx]
+    rintro _ ⟨hy, v, rfl⟩
+    exact ⟨v, hsub hy, rfl⟩
+  · filter_upwards [hopen, heq] with x h hx
+    apply Filter.mem_of_superset h
+    intro v hv
+    change v • x ∈ atom (orbitLabel m a) x
+    rw [hx]
+    exact ⟨hv, v, rfl⟩
+
 include hi ha m in
 /-- A subordinate partition restricts to every closed subgroup on almost
 surely free leaves. The new label space is standard Borel if `Y` is. -/
@@ -53,24 +80,7 @@ theorem exists_subordinate_inter_orbit
     have h : ι ⁻¹' leafSet W η.label x ∈ 𝓝 1 :=
       hi.continuous.continuousAt.preimage_mem_nhds (by rw [map_one]; exact hx)
     simpa only [leafSet, preimage_ofPred_eq, ha] using h
-  have heq : ∀ᵐ x ∂μ, atom (orbitLabel m η.label) x = atom η.label x ∩ orbit V x := by
-    filter_upwards [hb, hopen] with x h hx
-    obtain ⟨K, hk, hsub⟩ := h
-    exact atom_orbitLabel m (m.measure_pos_of_mem_nhds hx).ne'
-      ((measure_mono hsub).trans_lt hk.measure_lt_top).ne
-  refine ⟨⟨orbitLabel m η.label, measurable_orbitLabel m η.measurable, ?_, ?_⟩, heq⟩
-  · filter_upwards [hb, heq] with x h hx
-    obtain ⟨K, hk, hsub⟩ := h
-    refine ⟨K, hk, ?_⟩
-    rw [hx]
-    rintro _ ⟨hy, v, rfl⟩
-    exact ⟨v, hsub hy, rfl⟩
-  · filter_upwards [hopen, heq] with x h hx
-    apply Filter.mem_of_superset h
-    intro v hv
-    change v • x ∈ atom (orbitLabel m η.label) x
-    rw [hx]
-    exact ⟨hv, v, rfl⟩
+  exact exists_subordinate_orbitLabel m η.measurable hb hopen
 
 end Restrict
 

@@ -47,22 +47,24 @@ variable [TopologicalSpace X] [T2Space X] [SecondCountableTopology X]
   {μ : Measure X} [IsProbabilityMeasure μ] (A : ExpandingAction μ V)
   [Countable Z] [MeasurableSingletonClass Z]
 
-/-- The two-sided itinerary generates if the future atoms lie on leaves. -/
-theorem ExpandingAction.measureEntropy_eq_partitionEntropyRate (hb : Measurable b)
+/-- Future labels determine the contracting orbit on a conull set.
+Then the two-sided itinerary generates up to null sets. -/
+theorem ExpandingAction.measureEntropy_eq_partitionEntropyRate_of_support (hb : Measurable b)
     (hfin : TauCeti.countablePartitionEntropy μ b ≠ ∞)
-    (ho : ∀ᵐ x ∂μ, atom (futureLabel A.T.symm b) x ⊆ orbit V x) :
+    {u : Set X} (hu : ∀ᵐ x ∂μ, x ∈ u)
+    (ho : ∀ x ∈ u, ∀ y ∈ u,
+      futureLabel A.T.symm b y = futureLabel A.T.symm b x → y ∈ orbit V x) :
     TauCeti.measureEntropy μ A.T.symm = TauCeti.partitionEntropyRate μ A.T.symm b := by
   let a (x : X) (k : ℤ) := b ((A.T.symm.toEquiv ^ k) x)
   have hi (x y : X) : a (A.T.symm y) = a (A.T.symm x) ↔ a y = a x := by
     simp only [funext_iff, a, twoSidedLabel_shift]
     exact ⟨fun h k ↦ by simpa using h (k - 1), fun h k ↦ h (k + 1)⟩
-  have hs : ∀ᵐ x ∂μ, atom a x ⊆ orbit V x := by
-    filter_upwards [ho] with x hx
-    intro y hy
-    apply hx
+  have hs : ∀ x ∈ u, ∀ y ∈ u, a y = a x → y ∈ orbit V x := by
+    intro x hx y hy h
+    apply ho x hx y hy
     apply funext
     intro n
-    have he := congrFun (mem_atom.mp hy) ((n + 1 : ℕ) : ℤ)
+    have he := congrFun h ((n + 1 : ℕ) : ℤ)
     simp only [a, zpow_natCast, Equiv.Perm.coe_pow] at he
     exact he
   have he : MeasurableSpace.comap a inferInstance = ⨆ k : ℤ,
@@ -73,7 +75,16 @@ theorem ExpandingAction.measureEntropy_eq_partitionEntropyRate (hb : Measurable 
   apply TauCeti.measureEntropy_eq_partitionEntropyRate_of_twoSidedGenerator
     A.T.symm A.preserving_symm hb hfin
   rw [← he]
-  exact A.generating_of_orbit (measurable_twoSidedLabel A.T.symm hb) hi hs
+  exact A.generating_of_orbit (measurable_twoSidedLabel A.T.symm hb) hi hu hs
+
+/-- The two-sided itinerary generates if the future atoms lie on leaves. -/
+theorem ExpandingAction.measureEntropy_eq_partitionEntropyRate (hb : Measurable b)
+    (hfin : TauCeti.countablePartitionEntropy μ b ≠ ∞)
+    (ho : ∀ᵐ x ∂μ, atom (futureLabel A.T.symm b) x ⊆ orbit V x) :
+    TauCeti.measureEntropy μ A.T.symm = TauCeti.partitionEntropyRate μ A.T.symm b := by
+  let u := {x | atom (futureLabel A.T.symm b) x ⊆ orbit V x}
+  exact A.measureEntropy_eq_partitionEntropyRate_of_support hb hfin (u := u) ho
+    (fun _ hx _ _ hy ↦ hx hy)
 
 /-- The positive-time partition computes the Kolmogorov–Sinai entropy. -/
 theorem ExpandingAction.conditionalLabelEntropy_future_eq_measureEntropy (hb : Measurable b)
