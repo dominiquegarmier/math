@@ -171,6 +171,11 @@ public import Math.Dynamics.Ergodic.TimeAverageLimit
 public import Math.Dynamics.Ergodic.TimeScale
 public import Math.Dynamics.Ergodic.TrivialOrTransitive
 public import Math.Horocycle
+public import Math.LinearAlgebra.InvariantTests.Degree
+public import Math.LinearAlgebra.InvariantTests.Interpolation
+public import Math.LinearAlgebra.InvariantTests.Lift
+public import Math.LinearAlgebra.InvariantTests.Representation
+public import Math.LinearAlgebra.InvariantTests.Semialgebraic
 public import Math.LinearAlgebra.Jordan.Characters
 public import Math.LinearAlgebra.Jordan.Decomposition
 public import Math.LinearAlgebra.Jordan.Elliptic
