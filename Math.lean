@@ -162,6 +162,12 @@ public import Math.Dynamics.Ergodic.TimeAverageLimit
 public import Math.Dynamics.Ergodic.TimeScale
 public import Math.Dynamics.Ergodic.TrivialOrTransitive
 public import Math.Horocycle
+public import Math.LinearAlgebra.Jordan.Characters
+public import Math.LinearAlgebra.Jordan.Interpolation
+public import Math.LinearAlgebra.Jordan.MatrixFamily
+public import Math.LinearAlgebra.Jordan.RealPath
+public import Math.LinearAlgebra.Jordan.Regular
+public import Math.LinearAlgebra.Jordan.Shift
 public import Math.LinearAlgebra.RationalCurves
 public import Math.LinearAlgebra.RationalCurves.Hull
 public import Math.LinearAlgebra.RationalCurves.Interior
