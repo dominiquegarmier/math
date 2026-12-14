@@ -133,6 +133,11 @@ public import Math.LinearAlgebra.Unipotent.Algebraicity.Coordinates
 public import Math.LinearAlgebra.Unipotent.Algebraicity.Exponential
 public import Math.LinearAlgebra.Unipotent.Algebraicity.Paths
 public import Math.LinearAlgebra.Unipotent.EscapingRoot
+public import Math.LinearAlgebra.Unipotent.Growth.Bounds
+public import Math.LinearAlgebra.Unipotent.Growth.Engel
+public import Math.LinearAlgebra.Unipotent.Growth.Leading
+public import Math.LinearAlgebra.Unipotent.Growth.PathPolynomial
+public import Math.LinearAlgebra.Unipotent.Growth.Words
 public import Math.LinearAlgebra.Unipotent.Matrix
 public import Math.LinearAlgebra.Unipotent.Polynomial
 public import Math.LinearAlgebra.Unipotent.Proper
