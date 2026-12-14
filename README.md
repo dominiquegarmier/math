@@ -22,23 +22,17 @@ run the linters, and check the axioms.
 
 ## Unipotent flows
 
-[The standard horocycle](Math/Horocycle.lean) in $\mathrm{SL}_2(\mathbb R)/\mathrm{SL}_2(\mathbb Z)$
-has period one and equidistributes on its own compact orbit.
+The goal is to prove the [three Ratner theorems in Tau Ceti’s roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/abc5578b5a5fa422afb54201754d0e85d95a3e0d/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/Suggested.lean#L178-L237).
+All three remain open here in full generality.
 
-[Tau Ceti’s roadmap, §4.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md#42-mixing-ergodicity-and-unipotent-flows)
-describes the general problem. The [target for measure classification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/abc5578b5a5fa422afb54201754d0e85d95a3e0d/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/Suggested.lean#L178-L217)
-is §4.2.5.
+For the upper horocycle flow on $\mathrm{SL}_2(\mathbb R)/\Gamma$ of finite volume,
+Lean proves [measure classification](Math/Dynamics/Ergodic/Horocycle/MeasureClassification.lean).
+Each ergodic probability is the ambient probability or normalized time on a periodic orbit.
+The [quotient theorems](Math/Dynamics/Ergodic/Horocycle/Quotient.lean) also give orbit
+closure and equidistribution almost everywhere for any finite invariant measure.
 
-The proof follows [Margulis and Tomanov (1994)](https://doi.org/10.1007/BF01231565).
-The three general theorems remain open here. Lean checks the following results.
-
-- [Ergodic decomposition](Math/Dynamics/Ergodic/Action/Decomposition.lean)
-  and [Mautner invariance of components](Math/Dynamics/Ergodic/Action/Mautner.lean)
-- [Fixed lines for unipotent actions](Math/Dynamics/Ergodic/ProjectiveUnipotent.lean)
-- [A criterion for homogeneity and the atomic case](Math/Dynamics/Ergodic/HomogeneousMeasure.lean)
-- [Time averages for continuous flows](Math/Dynamics/Ergodic/FlowAverage.lean)
-  and [generic points for each component](Math/Dynamics/Ergodic/Action/ComponentOrbit.lean)
-- [Orbit closure and equidistribution almost everywhere under measure classification](Math/Dynamics/Ergodic/Action/ComponentOrbit.lean)
-- [Orbit closure, measure classification and equidistribution for periodic orbits](Math/Dynamics/Ergodic/PeriodicOrbit.lean)
-- [Shearing of nearby horocycles](Math/Dynamics/Ergodic/Horocycle/Shearing.lean)
-  and [diagonal invariance when periodic points have measure zero](Math/Dynamics/Ergodic/Horocycle/TransverseReturns.lean)
+The proof uses [shearing](Math/Dynamics/Ergodic/Horocycle/Shearing.lean) as in
+[Margulis and Tomanov (1994)](https://doi.org/10.1007/BF01231565).
+In this case, [contraction](Math/Dynamics/Ergodic/Action/Contraction.lean) suffices
+to identify the ambient probability after the diagonal symmetry is known.
+For a concrete example, see [the standard lattice](Math/Horocycle.lean).
