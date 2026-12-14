@@ -38,4 +38,4 @@ For a concrete example, see [the standard lattice](Math/Horocycle.lean).
 
 The general proof now includes [minimal algebraic support](Math/Dynamics/Ergodic/AlgebraicSupport/Reduction.lean),
 the [leaf entropy bound and its equality case](Math/Dynamics/Ergodic/LeafEntropy/Equality.lean),
-and [nondivergence for discrete matrix displacements](Math/Dynamics/Ergodic/Nondivergence/Conjugation.lean).
+and [uniform nondivergence for discrete stabilizers](Math/Dynamics/Ergodic/Nondivergence/Uniform.lean).
