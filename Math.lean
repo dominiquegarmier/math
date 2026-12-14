@@ -136,6 +136,9 @@ public import Math.LinearAlgebra.Unipotent.Separation.Determinant
 public import Math.LinearAlgebra.Unipotent.Separation.FiniteEquations
 public import Math.LinearAlgebra.Unipotent.Separation.Interpolation
 public import Math.LinearAlgebra.Unipotent.Separation.Translations
+public import Math.MeasureTheory.Doubling.Covering
+public import Math.MeasureTheory.Doubling.Maximal
+public import Math.MeasureTheory.Doubling.Visits
 public import Math.MeasureTheory.Lusin
 public import Math.MeasureTheory.Nondivergence.Bisection
 public import Math.MeasureTheory.Nondivergence.Box
