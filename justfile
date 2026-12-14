@@ -23,7 +23,8 @@ fmt:
 lint: build
     lake exe mk_all --module --check
     lake exe lint-style Math
-    lake lint
+    # Math imports every project module. Check the package in one Lean environment.
+    lake lint -- --no-build Math
 
 # Check the axioms of all declarations in the project.
 axioms: build

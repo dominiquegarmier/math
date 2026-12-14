@@ -29,3 +29,11 @@ has period one, is compact, and is not dense.
 [Tau Ceti’s roadmap, §4.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md#42-mixing-ergodicity-and-unipotent-flows)
 describes the general problem. The [target for measure classification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/abc5578b5a5fa422afb54201754d0e85d95a3e0d/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/Suggested.lean#L178-L217)
 is §4.2.5.
+
+The proof follows [Margulis and Tomanov (1994)](https://doi.org/10.1007/BF01231565).
+The general theorem is open in this repository. Lean checks the following results.
+
+- [Ergodic decomposition](Math/Dynamics/Ergodic/Action/Decomposition.lean)
+  and [Mautner invariance of components](Math/Dynamics/Ergodic/Action/Mautner.lean)
+- [Fixed lines for unipotent actions](Math/Dynamics/Ergodic/ProjectiveUnipotent.lean)
+- [A criterion for homogeneity and the atomic case](Math/Dynamics/Ergodic/HomogeneousMeasure.lean)
