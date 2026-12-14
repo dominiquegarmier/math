@@ -68,8 +68,10 @@ public import Math.Dynamics.Ergodic.LeafEntropy.Leaf
 public import Math.Dynamics.Ergodic.LeafEntropy.Modulus
 public import Math.Dynamics.Ergodic.LeafEntropy.Monotonicity
 public import Math.Dynamics.Ergodic.LeafEntropy.OrbitLabel
+public import Math.Dynamics.Ergodic.LeafEntropy.Restriction
 public import Math.Dynamics.Ergodic.LeafEntropy.Stationary
 public import Math.Dynamics.Ergodic.LeafEntropy.Subordinate
+public import Math.Dynamics.Ergodic.LeafEntropy.Support
 public import Math.Dynamics.Ergodic.LeafEntropy.Uniqueness
 public import Math.Dynamics.Ergodic.Nondivergence.Conjugation
 public import Math.Dynamics.Ergodic.Nondivergence.Unimodular
