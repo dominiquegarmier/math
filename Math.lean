@@ -122,6 +122,9 @@ public import Math.Dynamics.Ergodic.Normal.RightScale
 public import Math.Dynamics.Ergodic.Normal.Weighted
 public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
+public import Math.Dynamics.Ergodic.Shearing.Basic
+public import Math.Dynamics.Ergodic.Shearing.Fibers
+public import Math.Dynamics.Ergodic.Shearing.UniformReturns
 public import Math.Dynamics.Ergodic.TimeAverageLimit
 public import Math.Dynamics.Ergodic.TimeScale
 public import Math.Dynamics.Ergodic.TrivialOrTransitive
@@ -149,6 +152,7 @@ public import Math.LinearAlgebra.Unipotent.Separation.Interpolation
 public import Math.LinearAlgebra.Unipotent.Separation.Translations
 public import Math.MeasureTheory.Doubling.Covering
 public import Math.MeasureTheory.Doubling.Maximal
+public import Math.MeasureTheory.Doubling.Pairs
 public import Math.MeasureTheory.Doubling.Visits
 public import Math.MeasureTheory.Lusin
 public import Math.MeasureTheory.Nondivergence.Bisection
