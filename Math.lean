@@ -205,7 +205,9 @@ public import Math.Dynamics.Ergodic.Opposite.StepThree
 public import Math.Dynamics.Ergodic.Opposite.Weights
 public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
+public import Math.Dynamics.Ergodic.Shearing.Affine
 public import Math.Dynamics.Ergodic.Shearing.Basic
+public import Math.Dynamics.Ergodic.Shearing.Descent
 public import Math.Dynamics.Ergodic.Shearing.Enlargement
 public import Math.Dynamics.Ergodic.Shearing.Exit
 public import Math.Dynamics.Ergodic.Shearing.Fibers
@@ -214,6 +216,7 @@ public import Math.Dynamics.Ergodic.Shearing.Lift
 public import Math.Dynamics.Ergodic.Shearing.Normalizer
 public import Math.Dynamics.Ergodic.Shearing.PolynomialLimit
 public import Math.Dynamics.Ergodic.Shearing.Symmetries
+public import Math.Dynamics.Ergodic.Shearing.TestLimits
 public import Math.Dynamics.Ergodic.Shearing.UniformReturns
 public import Math.Dynamics.Ergodic.Shearing.WordBall
 public import Math.Dynamics.Ergodic.TimeAverageLimit
