@@ -66,6 +66,8 @@ public import Math.Dynamics.Ergodic.LeafEntropy.Invariance
 public import Math.Dynamics.Ergodic.LeafEntropy.LabelDisintegration
 public import Math.Dynamics.Ergodic.LeafEntropy.Leaf
 public import Math.Dynamics.Ergodic.LeafEntropy.Modulus
+public import Math.Dynamics.Ergodic.LeafEntropy.Monotonicity
+public import Math.Dynamics.Ergodic.LeafEntropy.OrbitLabel
 public import Math.Dynamics.Ergodic.LeafEntropy.Stationary
 public import Math.Dynamics.Ergodic.LeafEntropy.Subordinate
 public import Math.Dynamics.Ergodic.LeafEntropy.Uniqueness
