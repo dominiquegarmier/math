@@ -3,45 +3,39 @@
 Lean 4 proofs with [Mathlib](https://github.com/leanprover-community/mathlib4)
 and [Tau Ceti](https://github.com/TauCetiProject/TauCeti).
 
+## Ratner’s theorems
+
+[**Math.Ratner**](Math/Ratner.lean) proves all three results in the
+[Tau Ceti roadmap, §§4.2.4–4.2.6](https://github.com/TauCetiProject/TauCetiRoadmap/blob/abc5578b5a5fa422afb54201754d0e85d95a3e0d/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/Suggested.lean#L178-L237).
+
+| Theorem | Proof |
+| --- | --- |
+| `Ratner.ratner_measure_classification` | [Shearing and entropy](Math/Dynamics/Ergodic/Shearing/Classification.lean) |
+| `Ratner.ratner_orbit_closure` | [Polynomial paths and homogeneous closures](Math/Dynamics/Ergodic/Linearization/OrbitClosure.lean) |
+| `Ratner.ratner_equidistribution` | [Nondivergence and linearization](Math/Dynamics/Ergodic/Linearization/Equidistribution.lean) |
+
+The classification proof follows [Margulis and Tomanov (1994)](https://doi.org/10.1007/BF01231565)
+for real groups. The library results do not require semisimplicity.
+See [horocycle flows on the standard lattice](Math/Horocycle.lean) for an example.
+
 ## Getting started
 
 Install [elan](https://github.com/leanprover/elan) and [just](https://just.systems/).
-Then run these commands from the repository root.
+Run `just setup`, then `just check`. Lake uses the Mathlib revision from
+the pinned Tau Ceti release. Put new proofs in [Math/](Math/).
 
-```sh
-just setup
-just check
-```
+- `just fmt` updates [Math.lean](Math.lean) and applies the automatic style fixes.
+- `just module Math.Ratner` builds one module and its imports.
+- `just file Math/Horocycle.lean` checks a file against the current build.
+- `just ratner` checks the [original roadmap statements](scripts/Ratner.lean).
+- `just check` builds the library, runs the linters, audits the axioms, and runs `just ratner`.
+- `just replay` exports the three proofs and checks them again with the Lean kernel.
+  This optional check needs `bwrap` and about 800 MiB of temporary disk space.
 
-Lake uses the Mathlib revision from the pinned Tau Ceti release.
-It downloads compiled Tau Ceti modules as needed.
+Use `just lint` to check all modules in one pass through [Math.lean](Math.lean).
+If you give `lake lint` a list of modules, it loads their shared imports repeatedly.
 
-Put proofs in [Math/](Math/). Run `just fmt` to update [Math.lean](Math.lean)
-and apply Mathlib’s automatic style fixes. Run `just check` to build the proofs,
-run the linters, and check the axioms.
-
-For a small change, use `just module Math.Horocycle` or `just file Math/Horocycle.lean`.
-Use `just check` for the full library. It loads the library once per linter run.
-The recipes use a shared lock when `flock` is available. On Linux with a systemd
-user session, each command has a 7 GiB memory limit and a 512 MiB swap limit.
-If the user service is unavailable, the recipes use one worker without a hard limit.
-
-## Unipotent flows
-
-The goal is to prove the [three Ratner theorems in Tau Ceti’s roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/abc5578b5a5fa422afb54201754d0e85d95a3e0d/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/Suggested.lean#L178-L237).
-All three remain open here in full generality.
-
-Lean proves [all three theorems for real SL₂](Math/Dynamics/Ergodic/Horocycle/Ratner.lean)
-for any faithful closed matrix representation and any discrete subgroup of
-finite covolume. Each nonperiodic horocycle is dense and equidistributes
-for the ambient probability.
-
-The proof uses [shearing](Math/Dynamics/Ergodic/Horocycle/Shearing.lean) as in
-[Margulis and Tomanov (1994)](https://doi.org/10.1007/BF01231565).
-In this case, [contraction](Math/Dynamics/Ergodic/Action/Contraction.lean) suffices
-to identify the ambient probability after the diagonal symmetry is known.
-For a concrete example, see [the standard lattice](Math/Horocycle.lean).
-
-The general proof now includes [minimal algebraic support](Math/Dynamics/Ergodic/AlgebraicSupport/Reduction.lean),
-the [leaf entropy bound and its equality case](Math/Dynamics/Ergodic/LeafEntropy/Equality.lean),
-and [uniform nondivergence for discrete stabilizers](Math/Dynamics/Ergodic/Nondivergence/Uniform.lean).
+The recipes share a lock when `flock` is available. On Linux with a systemd user session,
+the [wrapper](scripts/lean-run) limits each command to 7 GiB of memory and 512 MiB of swap.
+Without that service the recipes use one worker with no hard memory limit.
+Direct `lake` commands bypass the wrapper.
