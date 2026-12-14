@@ -38,12 +38,16 @@ public import Math.Dynamics.Ergodic.Horocycle.SmallElements
 public import Math.Dynamics.Ergodic.Horocycle.TraceTwo
 public import Math.Dynamics.Ergodic.Horocycle.TransverseReturns
 public import Math.Dynamics.Ergodic.IdentifyMeasure
+public import Math.Dynamics.Ergodic.LeafEntropy.Coboundary
 public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Dynamics.Ergodic.TimeAverageLimit
 public import Math.Dynamics.Ergodic.TimeScale
 public import Math.Dynamics.Ergodic.TrivialOrTransitive
 public import Math.Horocycle
+public import Math.LinearAlgebra.Unipotent.Matrix
+public import Math.LinearAlgebra.Unipotent.Polynomial
+public import Math.MeasureTheory.Nondivergence.Flag
 public import Math.MeasureTheory.Polynomial.Family
 public import Math.MeasureTheory.Polynomial.Sublevel
 public import Math.Topology.Algebra.Group.DiscreteStabilizer
