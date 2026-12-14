@@ -1,5 +1,6 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
+public import Math.Analysis.Polynomial.Separated
 public import Math.Dynamics.Ergodic.Action.ComponentOrbit
 public import Math.Dynamics.Ergodic.Action.Contraction
 public import Math.Dynamics.Ergodic.Action.Decomposition
@@ -26,4 +27,6 @@ public import Math.Dynamics.Ergodic.IdentifyMeasure
 public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Horocycle
+public import Math.MeasureTheory.Polynomial.Family
+public import Math.MeasureTheory.Polynomial.Sublevel
 public import Math.Topology.Algebra.Group.SmallElements
