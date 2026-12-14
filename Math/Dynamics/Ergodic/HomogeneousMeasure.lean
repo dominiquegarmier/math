@@ -92,7 +92,7 @@ namespace MeasureTheory.Measure
 variable (G) [TopologicalSpace G] [ContinuousSMul G X] (μ)
 
 /-- The subgroup of elements whose action preserves the measure. -/
-def smulStabilizer : Subgroup G where
+@[expose] def smulStabilizer : Subgroup G where
   carrier := {g : G | MeasurePreserving (g • ·) μ μ}
   one_mem' := by
     change MeasurePreserving ((1 : G) • ·) μ μ
@@ -120,7 +120,7 @@ theorem isClosed_smulStabilizer [FirstCountableTopology G] [HasOuterApproxClosed
 variable [IsTopologicalGroup G]
 
 /-- The connected component of the identity in the stabilizer of the measure. -/
-def connectedSmulStabilizer : Subgroup G :=
+@[expose] def connectedSmulStabilizer : Subgroup G :=
   (μ.smulStabilizer G).ambientConnectedComponentOfOne
 
 instance : SMulInvariantMeasure (μ.connectedSmulStabilizer G) X μ where
@@ -147,7 +147,7 @@ theorem le_connectedSmulStabilizer {U : Subgroup G} [ConnectedSpace U]
 
 /-- The closed homogeneous orbit conclusion of measure classification. A connected
 closed subgroup containing `U` preserves `μ` and has a closed orbit of full measure. -/
-def HasClosedHomogeneousOrbit (μ : Measure X) (U : Subgroup G) : Prop :=
+@[expose] def HasClosedHomogeneousOrbit (μ : Measure X) (U : Subgroup G) : Prop :=
   ∃ (L : Subgroup G) (x : X), U ≤ L ∧ IsClosed (L : Set G) ∧ ConnectedSpace L ∧
     IsClosed (orbit L x) ∧ μ (orbit L x)ᶜ = 0 ∧
     ∀ l : L, MeasurePreserving (fun y : X ↦ l • y) μ μ

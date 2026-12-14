@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.Algebra.Field.Periodic
-public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
+public import Math.Dynamics.Ergodic.Horocycle.Basic
+public import Math.Dynamics.Ergodic.PeriodicOrbit
+import Mathlib.Topology.Metrizable.Urysohn
 public import TauCeti.MeasureTheory.Group.Lattice.SpecialLinearTwo.Basic
 
 /-!
@@ -13,8 +15,8 @@ At time one the matrix has integer entries, so the orbit repeats.
 
 public section
 
-open Matrix.SpecialLinearGroup Set
-open scoped MatrixGroups
+open Matrix.SpecialLinearGroup Set Ratner.Horocycle Filter
+open scoped MatrixGroups Topology
 
 namespace Math.Horocycle
 
@@ -27,9 +29,8 @@ noncomputable def orbit (t : ℝ) : SL(2, ℝ) ⧸ Γ :=
   QuotientGroup.mk (transvection zero_ne_one t)
 
 /-- The coset varies continuously with time. -/
-theorem continuous_orbit : Continuous orbit := by
-  apply QuotientGroup.continuous_mk.comp
-  exact (continuous_const.add (continuous_id.matrix_single 0 1)).subtype_mk _
+theorem continuous_orbit : Continuous orbit :=
+  QuotientGroup.continuous_mk.comp continuous_upper
 
 /-- The time-one matrix preserves the standard lattice. -/
 theorem periodic_orbit : Function.Periodic orbit 1 := by
@@ -56,5 +57,28 @@ theorem not_denseRange_orbit : ¬ DenseRange orbit := by
     ⟨isLattice_range_map_intCast, ⟨?_⟩⟩
   rw [← hd.closure_range, isClosed_range_orbit.closure_eq]
   exact isCompact_range_orbit
+
+/-- The upper horocycle through the standard lattice equidistributes on its own orbit. -/
+theorem equidistributes : Ratner.Equidistributes upper (orbit 0) := by
+  refine Ratner.equidistributes_of_return continuous_upper (transvection_coeff_zero _)
+    (transvection_add _) one_pos ?_
+  have he : upper 1 • orbit 0 = orbit (1 + 0) := by
+    unfold orbit
+    rw [transvection_add]
+    rfl
+  rw [he, add_comm]
+  exact periodic_orbit 0
+
+/-- The orbit closure statement of the roadmap at the standard lattice. -/
+theorem hasHomogeneousOrbitClosure :
+    Ratner.HasHomogeneousOrbitClosure upperSubgroup (orbit 0) :=
+  equidistributes.hasHomogeneousOrbitClosure (transvection_coeff_zero _) (transvection_add _)
+
+/-- The limiting value is the integral over the interval from zero to one. -/
+theorem tendsto_intervalAverage {f : SL(2, ℝ) ⧸ Γ → ℝ} (hf : Continuous f) :
+    Tendsto (fun T : ℝ ↦ (∫ t in (0 : ℝ)..T, f (orbit t)) / T) atTop
+      (𝓝 (∫ t in (0 : ℝ)..1, f (orbit t))) := by
+  simpa using (periodic_orbit.comp f).tendsto_intervalIntegral_div
+    (hf.comp continuous_orbit) one_pos
 
 end Math.Horocycle
