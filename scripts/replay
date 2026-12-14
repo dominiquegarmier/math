@@ -1,0 +1,10 @@
+#!/bin/sh
+# Keep the export and the kernel check under the same memory limit and lock.
+set -eu
+
+snapshot=$(mktemp .lake/ratner.XXXXXXXX)
+trap 'rm -f "$snapshot"' EXIT
+lake env leanexport Math.Ratner -- \
+    Ratner.ratner_measure_classification Ratner.ratner_orbit_closure \
+    Ratner.ratner_equidistribution > "$snapshot"
+lake check --from-export "$snapshot"
