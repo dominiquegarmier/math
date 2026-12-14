@@ -76,11 +76,14 @@ public import Math.Dynamics.Ergodic.LeafEntropy.Uniqueness
 public import Math.Dynamics.Ergodic.Nondivergence.Conjugation
 public import Math.Dynamics.Ergodic.Nondivergence.Unimodular
 public import Math.Dynamics.Ergodic.Normal.ClosedOrbit
+public import Math.Dynamics.Ergodic.Normal.Coset
+public import Math.Dynamics.Ergodic.Normal.DenseOrbit
 public import Math.Dynamics.Ergodic.Normal.Finite
 public import Math.Dynamics.Ergodic.Normal.Lift
 public import Math.Dynamics.Ergodic.Normal.OrbitSection
 public import Math.Dynamics.Ergodic.Normal.Relative
 public import Math.Dynamics.Ergodic.Normal.RightScale
+public import Math.Dynamics.Ergodic.Normal.Weighted
 public import Math.Dynamics.Ergodic.PeriodicOrbit
 public import Math.Dynamics.Ergodic.ProjectiveUnipotent
 public import Math.Dynamics.Ergodic.TimeAverageLimit
