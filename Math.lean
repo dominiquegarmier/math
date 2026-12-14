@@ -142,12 +142,16 @@ public import Math.LinearAlgebra.Unipotent.Algebraicity.Coordinates
 public import Math.LinearAlgebra.Unipotent.Algebraicity.Exponential
 public import Math.LinearAlgebra.Unipotent.Algebraicity.Paths
 public import Math.LinearAlgebra.Unipotent.EscapingRoot
+public import Math.LinearAlgebra.Unipotent.Growth
 public import Math.LinearAlgebra.Unipotent.Growth.Bounds
 public import Math.LinearAlgebra.Unipotent.Growth.Chart
+public import Math.LinearAlgebra.Unipotent.Growth.Close
 public import Math.LinearAlgebra.Unipotent.Growth.Compression
 public import Math.LinearAlgebra.Unipotent.Growth.Correction
+public import Math.LinearAlgebra.Unipotent.Growth.DoublingFamily
 public import Math.LinearAlgebra.Unipotent.Growth.Engel
 public import Math.LinearAlgebra.Unipotent.Growth.Leading
+public import Math.LinearAlgebra.Unipotent.Growth.Packing
 public import Math.LinearAlgebra.Unipotent.Growth.PathPolynomial
 public import Math.LinearAlgebra.Unipotent.Growth.WordPower
 public import Math.LinearAlgebra.Unipotent.Growth.Words
@@ -184,3 +188,4 @@ public import Math.Topology.Algebra.Group.DiscreteStabilizer
 public import Math.Topology.Algebra.Group.LinearComponents
 public import Math.Topology.Algebra.Group.SmallElements
 public import Math.Topology.Algebra.Group.Unipotent
+public import Math.Topology.Algebra.Group.WordLength
