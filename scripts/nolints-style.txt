@@ -1,0 +1,1 @@
+-- Mathlib reads this file for exceptions to its text style checks.

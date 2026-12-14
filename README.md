@@ -1,1 +1,31 @@
-# math
+# Math
+
+Lean 4 proofs with [Mathlib](https://github.com/leanprover-community/mathlib4)
+and [Tau Ceti](https://github.com/TauCetiProject/TauCeti).
+
+## Getting started
+
+Install [elan](https://github.com/leanprover/elan) and [just](https://just.systems/).
+Then run these commands from the repository root.
+
+```sh
+just setup
+just check
+```
+
+Lake uses the Mathlib revision from the pinned Tau Ceti release.
+It downloads compiled Tau Ceti modules as needed.
+
+Put proofs in [Math/](Math/). Run `just fmt` to update [Math.lean](Math.lean)
+and apply Mathlib’s automatic style fixes. Run `just check` to build the proofs,
+run the linters, and check the axioms.
+
+## Unipotent flows
+
+[A closed horocycle](Math/Horocycle.lean) proves that the upper unipotent orbit
+through the standard lattice in $\mathrm{SL}_2(\mathbb R)/\mathrm{SL}_2(\mathbb Z)$
+has period one, is compact, and is not dense.
+
+[Tau Ceti’s roadmap, §4.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/README.md#42-mixing-ergodicity-and-unipotent-flows)
+describes the general problem. The [target for measure classification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/abc5578b5a5fa422afb54201754d0e85d95a3e0d/TauCetiRoadmap/GeometryOfNumbersAndQuadraticArithmetic/Suggested.lean#L178-L217)
+is §4.2.5.
