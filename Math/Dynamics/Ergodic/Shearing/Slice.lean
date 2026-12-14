@@ -27,7 +27,9 @@ variable {G X ι : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 omit [IsTopologicalGroup G] in
 include hρ hn in
-private theorem exists_slice_factor :
+/-- Correct each element near the identity by a member of the normal
+subgroup so that the image belongs to the radical slice. -/
+theorem exists_slice_factor :
     ∃ f : G → G, Tendsto f (𝓝 1) (𝓝 1) ∧
       (∀ g, ρ (f g) ∈ radicalSlice ρ.range (N.map ρ)) ∧
       ∀ᶠ g in 𝓝 1, f g * g⁻¹ ∈ N := by
