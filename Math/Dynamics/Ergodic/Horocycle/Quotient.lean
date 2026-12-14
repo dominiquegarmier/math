@@ -1,26 +1,22 @@
 module
 
-public import Math.Dynamics.Ergodic.Horocycle.MeasureClassification
-public import Math.Dynamics.Ergodic.Action.ComponentOrbit
+public import Math.Dynamics.Ergodic.Horocycle.Equidistribution
+public import Math.Topology.Algebra.Group.DiscreteStabilizer
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.Algebra.ProperAction.Basic
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.Topology.Metrizable.Urysohn
-import TauCeti.Topology.MetricSpace.Polish.LocallyCompact
 
 /-!
 # Ratner's theorems for the upper flow on real SL₂ quotients
 
-Measure classification holds for every ergodic probability. The component
-argument also gives the orbit closure and equidistribution conclusions
-almost everywhere for every finite invariant measure.
+These are the three statements of the Ratner section of the roadmap for
+the upper unipotent subgroup. The orbit statements hold for every point.
 -/
 
 public section
 
 open MeasureTheory Set Ratner.Horocycle
-open scoped MatrixGroups
+open scoped MatrixGroups Topology
 
 namespace Ratner.SL2Quotient
 
@@ -43,28 +39,44 @@ theorem ratner_measure_classification (ν : Measure (SL(2, ℝ) ⧸ Γ)) [IsProb
     ⟨fun g _ hs ↦ (hμ g).measure_preimage hs.nullMeasurableSet⟩
   exact Horocycle.ratner_measure_classification μ
 
-variable (ν : Measure (SL(2, ℝ) ⧸ Γ)) [IsFiniteMeasure ν]
-  [SMulInvariantMeasure upperSubgroup (SL(2, ℝ) ⧸ Γ) ν]
+/-- The orbit closure statement of §4.2.4 for every upper horocycle. -/
+theorem ratner_orbit_closure (x : SL(2, ℝ) ⧸ Γ) :
+    ∃ L : Subgroup SL(2, ℝ), upperSubgroup ≤ L ∧ IsClosed (L : Set SL(2, ℝ)) ∧
+      ConnectedSpace L ∧ closure (range (fun u : upperSubgroup ↦ u • x)) =
+        range (fun l : L ↦ l • x) ∧
+      ∃ ν : Measure (SL(2, ℝ) ⧸ Γ), IsProbabilityMeasure ν ∧
+        ν (range (fun l : L ↦ l • x))ᶜ = 0 ∧
+        ∀ l : L, MeasurePreserving (fun y ↦ l • y) ν ν := by
+  have := discreteTopology_stabilizer_quotient Γ
+  have : SMulInvariantMeasure SL(2, ℝ) (SL(2, ℝ) ⧸ Γ) μ :=
+    ⟨fun g _ hs ↦ (hμ g).measure_preimage hs.nullMeasurableSet⟩
+  exact Horocycle.ratner_orbit_closure μ x
 
-/-- Almost every orbit of any finite upper-invariant measure has a homogeneous
-closure with finite volume. -/
+/-- The equidistribution statement of §4.2.6 for every upper horocycle. -/
+theorem ratner_equidistribution (x : SL(2, ℝ) ⧸ Γ) :
+    ∃ L : Subgroup SL(2, ℝ), IsClosed (L : Set SL(2, ℝ)) ∧ ConnectedSpace L ∧
+      (∀ t, upper t ∈ L) ∧ IsClosed (range (fun l : L ↦ l • x)) ∧
+      closure (range (fun t : ℝ ↦ upper t • x)) = range (fun l : L ↦ l • x) ∧
+      ∃ ν : Measure (SL(2, ℝ) ⧸ Γ), IsProbabilityMeasure ν ∧
+        ν (range (fun l : L ↦ l • x))ᶜ = 0 ∧
+        (∀ l : L, MeasurePreserving (fun y ↦ l • y) ν ν) ∧
+        ∀ f : SL(2, ℝ) ⧸ Γ → ℝ, Continuous f → HasCompactSupport f →
+          Filter.Tendsto (fun T : ℝ ↦ (∫ t in (0 : ℝ)..T, f (upper t • x)) / T)
+            Filter.atTop (𝓝 (∫ y, f y ∂ν)) := by
+  have := discreteTopology_stabilizer_quotient Γ
+  have : SMulInvariantMeasure SL(2, ℝ) (SL(2, ℝ) ⧸ Γ) μ :=
+    ⟨fun g _ hs ↦ (hμ g).measure_preimage hs.nullMeasurableSet⟩
+  exact Horocycle.ratner_equidistribution μ x
+
+variable (ν : Measure (SL(2, ℝ) ⧸ Γ))
+
+/-- Orbit closure holds almost everywhere for any choice of initial distribution. -/
 theorem ae_ratner_orbit_closure :
-    ∀ᵐ x ∂ν, HasHomogeneousOrbitClosure upperSubgroup x := by
-  have := TauCeti.polishSpace_of_weaklyLocallyCompactSpace (SL(2, ℝ) ⧸ Γ)
-  exact ae_hasHomogeneousOrbitClosure_of_classification upperSubgroup
-    (fun η _ ↦ ratner_measure_classification Γ μ hμ η)
+    ∀ᵐ x ∂ν, HasHomogeneousOrbitClosure upperSubgroup x :=
+  Filter.Eventually.of_forall (ratner_orbit_closure Γ μ hμ)
 
-/-- For almost every starting point the upper flow equidistributes on its own
-orbit closure. The original finite measure can have many ergodic components. -/
-theorem ae_ratner_equidistribution : ∀ᵐ x ∂ν, Equidistributes upper x := by
-  have := TauCeti.polishSpace_of_weaklyLocallyCompactSpace (SL(2, ℝ) ⧸ Γ)
-  have : SMulInvariantMeasure (Subgroup.oneParameterRange upper
-      (Matrix.SpecialLinearGroup.transvection_coeff_zero _)
-      (Matrix.SpecialLinearGroup.transvection_add _)) (SL(2, ℝ) ⧸ Γ) ν :=
-    inferInstanceAs (SMulInvariantMeasure upperSubgroup (SL(2, ℝ) ⧸ Γ) ν)
-  exact ae_equidistributes_of_classification continuous_upper
-    (Matrix.SpecialLinearGroup.transvection_coeff_zero _)
-    (Matrix.SpecialLinearGroup.transvection_add _)
-    (fun η _ ↦ ratner_measure_classification Γ μ hμ η)
+/-- Equidistribution holds almost everywhere for any choice of initial distribution. -/
+theorem ae_ratner_equidistribution : ∀ᵐ x ∂ν, Equidistributes upper x :=
+  Filter.Eventually.of_forall (ratner_equidistribution Γ μ hμ)
 
 end Ratner.SL2Quotient

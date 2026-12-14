@@ -28,8 +28,9 @@ All three remain open here in full generality.
 For the upper horocycle flow on $\mathrm{SL}_2(\mathbb R)/\Gamma$ of finite volume,
 Lean proves [measure classification](Math/Dynamics/Ergodic/Horocycle/MeasureClassification.lean).
 Each ergodic probability is the ambient probability or normalized time on a periodic orbit.
-The [quotient theorems](Math/Dynamics/Ergodic/Horocycle/Quotient.lean) also give orbit
-closure and equidistribution almost everywhere for any finite invariant measure.
+The [quotient theorems](Math/Dynamics/Ergodic/Horocycle/Quotient.lean) give orbit
+closure and equidistribution for every starting point. Each nonperiodic orbit is dense
+and equidistributes for the ambient probability.
 
 The proof uses [shearing](Math/Dynamics/Ergodic/Horocycle/Shearing.lean) as in
 [Margulis and Tomanov (1994)](https://doi.org/10.1007/BF01231565).
